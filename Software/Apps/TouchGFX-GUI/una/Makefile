@@ -173,7 +173,7 @@ VPATH_dirs :=
 VPATH_dirs := $(sort $(VPATH_dirs))
 $(eval VPATH := $(VPATH):$(VPATH_dirs))
 override user_cflags += -Wno-error
-override user_cflags += -DBUILD_VERSION=\"1.2.3\" -DAPP_ID=\"ABCDEF1234567890\"
+override user_cflags += -DBUILD_VERSION=\"1.2.3\" -DAPP_ID=\"8062C4DFFA1C7366\"
 #------------------------------------------------------------------------------
 
 textconvert_script_path := $(touchgfx_path)/framework/tools/textconvert

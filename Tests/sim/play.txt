@@ -1,0 +1,28 @@
+# A few turns: clicks, a hold, the change being keyed in, the log, the menu.
+1000    screenshot 01-start
++0      click L2
++200    click L2
++200    click L2
++300    screenshot 02-left-keying
++3000   screenshot 03-left-logged
++0      click R1
++200    click R1
++300    screenshot 04-right-keying
++3000   hold L2 1800
++300    screenshot 05-left-held
++3000   screenshot 06-log
++0      press L1
++50     press R2
++150    release L1
++0      release R2
++500    screenshot 07-menu
++0      click L2
++200    click L2
++200    click R1
++200    click L2
++200    click R1
++200    click R1
++300    screenshot 08-menu-colours
++0      click R2
++500    screenshot 09-new-colours
++0      exit

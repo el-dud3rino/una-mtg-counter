@@ -1,0 +1,33 @@
+# Both players pressing at once, and the menu chord.
+# Expect: 01 left 15 / right 25, both still keying in; 02 the menu, over a
+# game still 15 / 25 (the chord counts for nothing); 03 the same totals, with
+# no new log line from the chord.
+1000    press L2
++0      press R1
++80     release L2
++0      release R1
++80     press R1
++0      press L2
++80     release R1
++0      release L2
++80     press L2
++0      press R1
++80     release R1
++0      release L2
++80     press R1
++0      press L2
++80     release L2
++0      release R1
++80     press L2
++0      press R1
++80     release L2
++0      release R1
++300    screenshot 01-together
++3000   press R2
++30     press L1
++150    release R2
++0      release L1
++400    screenshot 02-chord-menu
++0      click R2
++500    screenshot 03-back
++0      exit

@@ -5,155 +5,513 @@
         "Name": "Main",
         "Components": [
           {
-            "Type": "CustomContainerInstance",
-            "Name": "buttons",
-            "Y": 47,
+            "Type": "Box",
+            "Name": "leftBg",
+            "X": 0,
+            "Y": 0,
+            "Width": 120,
+            "Height": 240,
+            "LockPosition": true,
+            "Color": {
+              "Red": 85
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "rightBg",
+            "X": 121,
+            "Y": 0,
+            "Width": 119,
+            "Height": 240,
+            "LockPosition": true,
+            "Color": {
+              "Blue": 85
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "divider",
+            "X": 120,
+            "Y": 0,
+            "Width": 1,
+            "Height": 240,
+            "LockPosition": true,
+            "Color": {
+              "Red": 85,
+              "Green": 85,
+              "Blue": 85
+            }
+          },
+          {
+            "Type": "Image",
+            "Name": "pipLeft",
+            "X": 40,
+            "Y": 28,
+            "Width": 40,
+            "Height": 40,
+            "LockPosition": true,
+            "RelativeFilename": "Pip_red_40x40.png"
+          },
+          {
+            "Type": "Image",
+            "Name": "pipRight",
+            "X": 160,
+            "Y": 28,
+            "Width": 40,
+            "Height": 40,
+            "LockPosition": true,
+            "RelativeFilename": "Pip_blue_40x40.png"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "plusLeft",
+            "X": 8,
+            "Y": 50,
+            "Width": 20,
+            "Height": 28,
+            "LockPosition": true,
+            "TextId": "TEXT_PLUS",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 170,
+              "Blue": 170
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "minusLeft",
+            "X": 8,
+            "Y": 158,
+            "Width": 20,
+            "Height": 28,
+            "LockPosition": true,
+            "TextId": "TEXT_MINUS",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 170,
+              "Blue": 170
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "plusRight",
+            "X": 212,
+            "Y": 50,
+            "Width": 20,
+            "Height": 28,
+            "LockPosition": true,
+            "TextId": "TEXT_PLUS",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 170,
+              "Blue": 170
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "minusRight",
+            "X": 212,
+            "Y": 158,
+            "Width": 20,
+            "Height": 28,
+            "LockPosition": true,
+            "TextId": "TEXT_MINUS",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 170,
+              "Blue": 170
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "lifeLeft",
+            "X": 0,
+            "Y": 70,
+            "Width": 120,
+            "Height": 70,
+            "LockPosition": true,
+            "TextId": "TMP_LIFE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 170,
+              "Blue": 85
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 5
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "lifeRight",
+            "X": 120,
+            "Y": 70,
+            "Width": 120,
+            "Height": 70,
+            "LockPosition": true,
+            "TextId": "TMP_LIFE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 5
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "deltaLeft",
+            "X": 20,
+            "Y": 138,
+            "Width": 80,
+            "Height": 28,
+            "LockPosition": true,
+            "TextId": "TMP_DELTA",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 85
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 6
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "deltaRight",
+            "X": 140,
+            "Y": 138,
+            "Width": 80,
+            "Height": 28,
+            "LockPosition": true,
+            "TextId": "TMP_DELTA",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 85,
+              "Green": 170,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 6
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "logLeft0",
+            "X": 30,
+            "Y": 168,
+            "Width": 84,
+            "Height": 18,
+            "LockPosition": true,
+            "TextId": "TMP_LOG_R",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 170,
+              "Blue": 85
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "logRight0",
+            "X": 126,
+            "Y": 168,
+            "Width": 84,
+            "Height": 18,
+            "LockPosition": true,
+            "TextId": "TMP_LOG_L",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "logLeft1",
+            "X": 30,
+            "Y": 185,
+            "Width": 84,
+            "Height": 18,
+            "LockPosition": true,
+            "TextId": "TMP_LOG_R",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 170,
+              "Blue": 85
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "logRight1",
+            "X": 126,
+            "Y": 185,
+            "Width": 84,
+            "Height": 18,
+            "LockPosition": true,
+            "TextId": "TMP_LOG_L",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "logLeft2",
+            "X": 30,
+            "Y": 202,
+            "Width": 84,
+            "Height": 18,
+            "LockPosition": true,
+            "TextId": "TMP_LOG_R",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 170,
+              "Blue": 85
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "logRight2",
+            "X": 126,
+            "Y": 202,
+            "Width": 84,
+            "Height": 18,
+            "LockPosition": true,
+            "TextId": "TMP_LOG_L",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            },
+            "Visible": false
+          },
+          {
+            "Type": "TextArea",
+            "Name": "hint",
+            "X": 40,
+            "Y": 170,
+            "Width": 160,
+            "Height": 48,
+            "LockPosition": true,
+            "TextId": "TEXT_HINT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 170,
+              "Green": 170,
+              "Blue": 170
+            }
+          },
+          {
+            "Type": "Container",
+            "Name": "menu",
             "Width": 240,
-            "Height": 147,
+            "Height": 240,
+            "Visible": false,
             "LockPosition": true,
-            "CustomContainerDefinitionName": "ButtonsSet"
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "menuBg",
+                "X": 0,
+                "Y": 0,
+                "Width": 240,
+                "Height": 240,
+                "LockPosition": true,
+                "Color": {}
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuTitle",
+                "X": 40,
+                "Y": 22,
+                "Width": 160,
+                "Height": 22,
+                "LockPosition": true,
+                "TextId": "TEXT_MENU_TITLE",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 170,
+                  "Green": 170,
+                  "Blue": 170
+                }
+              },
+              {
+                "Type": "Box",
+                "Name": "menuCursor",
+                "X": 30,
+                "Y": 52,
+                "Width": 180,
+                "Height": 30,
+                "LockPosition": true,
+                "Color": {
+                  "Red": 85,
+                  "Green": 85,
+                  "Blue": 85
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuRow0",
+                "X": 30,
+                "Y": 54,
+                "Width": 180,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TEXT_NEW_GAME",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuRow1",
+                "X": 30,
+                "Y": 84,
+                "Width": 180,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TMP_START",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "Wildcard1": {
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuRow2",
+                "X": 30,
+                "Y": 114,
+                "Width": 180,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TMP_PLAYER1",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "Wildcard1": {
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuRow3",
+                "X": 30,
+                "Y": 144,
+                "Width": 180,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TMP_PLAYER2",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "Wildcard1": {
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuRow4",
+                "X": 30,
+                "Y": 174,
+                "Width": 180,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TEXT_EXIT",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuHint",
+                "X": 40,
+                "Y": 206,
+                "Width": 160,
+                "Height": 18,
+                "LockPosition": true,
+                "TextId": "TEXT_MENU_HINT",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 170,
+                  "Green": 170,
+                  "Blue": 170
+                }
+              }
+            ]
           }
         ],
         "Interactions": []
       }
     ],
-    "CustomContainerDefinitions": [
-      {
-        "Name": "ButtonsSet",
-        "Y": 47,
-        "Width": 240,
-        "Height": 147,
-        "Components": [
-          {
-            "Type": "Image",
-            "Name": "buttonR2",
-            "X": 206,
-            "Y": 112,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_R2.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonR1",
-            "X": 206,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_R1.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonL2",
-            "X": 12,
-            "Y": 112,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_L2.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonL1",
-            "X": 12,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_L1.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonR2a",
-            "X": 206,
-            "Y": 112,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_R2A.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonR1a",
-            "X": 206,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_R1A.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonL2a",
-            "X": 12,
-            "Y": 112,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_L2A.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonL1a",
-            "X": 12,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_L1A.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonR2r",
-            "X": 206,
-            "Y": 112,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_R2R.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonR1r",
-            "X": 206,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_R1R.png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonL2r",
-            "X": 12,
-            "Y": 112,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_L2R .png"
-          },
-          {
-            "Type": "Image",
-            "Name": "buttonL1r",
-            "X": 12,
-            "Width": 23,
-            "Height": 35,
-            "Visible": false,
-            "LockPosition": true,
-            "RelativeFilename": "Button_L1R.png"
-          }
-        ],
-        "Interactions": []
-      }
-    ],
+    "CustomContainerDefinitions": [],
     "Name": "ManaLifeGUI",
     "Resolution": {
       "Width": 240,

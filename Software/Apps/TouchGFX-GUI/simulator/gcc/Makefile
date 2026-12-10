@@ -16,6 +16,14 @@ application_path := $(call qs,$(abspath $(call sq,$(makefile_path)../..)))
 
 .PHONY: clean assets all
 
+# The SDK, from UNA_SDK, or else the una-sdk clone this project sits beside
+# (see the README). TouchGFX Designer runs this with the environment it was
+# launched with, which may predate UNA_SDK being set.
+ifeq ($(strip $(UNA_SDK)),)
+UNA_SDK := $(abspath $(application_path)/../../../../una-sdk)
+export UNA_SDK
+endif
+
 ifneq ($(words $(makefile_path))$(words $(MAKEFILE_LIST)),11)
 all clean assets:
 $(error Spaces not allowed in path)
@@ -34,6 +42,7 @@ VPATH := $(SDK)\
 #If you want to add a source file from UNA-SDK, just write the path starting with the internal UNA-SDK folder
 ADDITIONAL_SOURCES_UNA :=\
 ../../Libs/Sources/Service.cpp\
+../../Libs/Sources/GameStore.cpp\
 Libs/Source/Simulator/OS/OS.cpp\
 Libs/Source/UnaLogger/Logger.cpp\
 Libs/Source/Wrappers/StdLibWrappers.c\

@@ -1,0 +1,9 @@
+# The ARM toolchain from STM32CubeIDE plus what the SDK's .uapp packer needs.
+# Build once:  docker build -t una-uapp-build -f Tools/docker/Dockerfile.uapp Tools/docker
+FROM xanderhendriks/stm32cubeide:16.0
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends cmake ninja-build python3-pip \
+ && pip3 install --break-system-packages pyelftools Pillow \
+ && rm -rf /var/lib/apt/lists/*
+RUN ln -s "$(dirname "$(ls -d /opt/st/*/plugins/*gnu-tools*linux64*/tools/bin/arm-none-eabi-gcc | head -1)")" /opt/arm-bin
+ENV PATH="/opt/arm-bin:${PATH}"

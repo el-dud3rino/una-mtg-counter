@@ -5,17 +5,24 @@
 
 #include "SDK/Kernel/Kernel.hpp"
 #include "SDK/Interfaces/IGuiLifeCycleCallback.hpp"
+#include "SDK/Interfaces/ICustomMessageHandler.hpp"
 
-#include "gui/common/GuiConfig.hpp"
-
-#include <vector>
-#include <memory>
+#include "Game.hpp"
 
 class FrontendApplication;
 class ModelListener;
 
+/**
+ * @brief Holds the game for the screen, and keeps the service's copy on file
+ *        up to date.
+ *
+ * The game is saved whenever a change is committed to the log, when a setting
+ * changes, and before the app is suspended or exits, so at most the run of
+ * presses still being keyed in is ever lost.
+ */
 class Model : public touchgfx::UIEventListener,
-              public SDK::Interface::IGuiLifeCycleCallback
+              public SDK::Interface::IGuiLifeCycleCallback,
+              public SDK::Interface::ICustomMessageHandler
 {
 public:
     Model();
@@ -26,28 +33,41 @@ public:
     }
 
     FrontendApplication &application();
+
+    /** @brief One GUI tick: commits changes left alone long enough. */
     void tick();
 
-    /**
-     * @brief Exits the application.
-     * This method notifies the kernel that the application is exiting and performs
-     * any necessary cleanup before termination.
-     */
+    ManaLife::Game &game() { return mGame; }
+
+    /** @brief A player's buttons were pressed. */
+    void adjust(uint8_t player, int16_t delta);
+
+    /** @brief Commit what is being keyed in and save. */
+    void save();
+
+    /** @brief Save, then leave the app. */
     void exitApp();
 
 protected:
-    ModelListener* modelListener;           ///< Pointer to model listener
+    ModelListener     *modelListener;
+    const SDK::Kernel &mKernel;
+    ManaLife::Game     mGame;
 
-    // Fields required for for GUI <-> Service communication
-    const SDK::Kernel& mKernel;             ///< Reference to kernel interface
+    /// Set at the first press. A saved game arriving after that is not
+    /// adopted: it would undo what was just keyed in.
+    bool mTouched  = false;
+    bool mRedraw   = false;
 
-    bool mInvalidate = false;               ///< Request to redraw current screen
+    void changed();
 
-    // IUserApp implementation
-    virtual void onStart()   override;
-    virtual void onResume()  override;
-    virtual void onStop()    override;
-    virtual void onSuspend() override;
+    // IGuiLifeCycleCallback
+    void onStart() override;
+    void onResume() override;
+    void onSuspend() override;
+    void onStop() override;
+
+    // ICustomMessageHandler
+    bool customMessageHandler(SDK::MessageBase *message) override;
 };
 
 #endif // MODEL_HPP

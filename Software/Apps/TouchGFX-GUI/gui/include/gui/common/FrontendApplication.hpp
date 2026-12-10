@@ -29,6 +29,24 @@ public:
         }
 #endif
         SDK::TouchGFXCommandProcessor::GetInstance().callCustomMessageHandler();
+
+        // TouchGFX samples one key code per frame, and at 10 frames a second
+        // that is too slow for a life counter: every click is three codes
+        // (press, click, release), and the kernel's queue drops the oldest
+        // once 16 wait. Take every code that is in, each frame.
+        uint8_t key = 0;
+        while (SDK::TouchGFXCommandProcessor::GetInstance().getKeySample(key)) {
+            handleKeyEvent(key);
+        }
+#if defined(SIMULATOR)
+        // The simulator hands its keys (script and keyboard) to TouchGFX
+        // through the HAL instead, also one a frame: take those all too, so
+        // it behaves as the watch does.
+        while (touchgfx::HAL::getInstance()->sampleKey(key)) {
+            handleKeyEvent(key);
+        }
+#endif
+
         model.tick();
         FrontendApplicationBase::handleTickEvent();
     }

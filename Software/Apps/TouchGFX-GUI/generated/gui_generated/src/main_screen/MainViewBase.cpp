@@ -3,6 +3,8 @@
 /*********************************************************************************/
 #include <gui_generated/main_screen/MainViewBase.hpp>
 #include <touchgfx/Color.hpp>
+#include <images/BitmapDatabase.hpp>
+#include <texts/TextKeysAndLanguages.hpp>
 
 MainViewBase::MainViewBase()
 {
@@ -10,8 +12,203 @@ MainViewBase::MainViewBase()
     __background.setColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
     add(__background);
 
-    buttons.setXY(0, 47);
-    add(buttons);
+    leftBg.setPosition(0, 0, 120, 240);
+    leftBg.setColor(touchgfx::Color::getColorFromRGB(85, 0, 0));
+    add(leftBg);
+
+    rightBg.setPosition(121, 0, 119, 240);
+    rightBg.setColor(touchgfx::Color::getColorFromRGB(0, 0, 85));
+    add(rightBg);
+
+    divider.setPosition(120, 0, 1, 240);
+    divider.setColor(touchgfx::Color::getColorFromRGB(85, 85, 85));
+    add(divider);
+
+    pipLeft.setXY(40, 28);
+    pipLeft.setBitmap(touchgfx::Bitmap(BITMAP_PIP_RED_40X40_ID));
+    add(pipLeft);
+
+    pipRight.setXY(160, 28);
+    pipRight.setBitmap(touchgfx::Bitmap(BITMAP_PIP_BLUE_40X40_ID));
+    add(pipRight);
+
+    plusLeft.setPosition(8, 50, 20, 28);
+    plusLeft.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
+    plusLeft.setLinespacing(0);
+    plusLeft.setTypedText(touchgfx::TypedText(T_TEXT_PLUS));
+    add(plusLeft);
+
+    minusLeft.setPosition(8, 158, 20, 28);
+    minusLeft.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
+    minusLeft.setLinespacing(0);
+    minusLeft.setTypedText(touchgfx::TypedText(T_TEXT_MINUS));
+    add(minusLeft);
+
+    plusRight.setPosition(212, 50, 20, 28);
+    plusRight.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
+    plusRight.setLinespacing(0);
+    plusRight.setTypedText(touchgfx::TypedText(T_TEXT_PLUS));
+    add(plusRight);
+
+    minusRight.setPosition(212, 158, 20, 28);
+    minusRight.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
+    minusRight.setLinespacing(0);
+    minusRight.setTypedText(touchgfx::TypedText(T_TEXT_MINUS));
+    add(minusRight);
+
+    lifeLeft.setPosition(0, 70, 120, 70);
+    lifeLeft.setColor(touchgfx::Color::getColorFromRGB(255, 170, 85));
+    lifeLeft.setLinespacing(0);
+    lifeLeftBuffer[0] = 0;
+    lifeLeft.setWildcard(lifeLeftBuffer);
+    lifeLeft.setTypedText(touchgfx::TypedText(T_TMP_LIFE));
+    add(lifeLeft);
+
+    lifeRight.setPosition(120, 70, 120, 70);
+    lifeRight.setColor(touchgfx::Color::getColorFromRGB(170, 255, 255));
+    lifeRight.setLinespacing(0);
+    lifeRightBuffer[0] = 0;
+    lifeRight.setWildcard(lifeRightBuffer);
+    lifeRight.setTypedText(touchgfx::TypedText(T_TMP_LIFE));
+    add(lifeRight);
+
+    deltaLeft.setPosition(20, 138, 80, 28);
+    deltaLeft.setColor(touchgfx::Color::getColorFromRGB(255, 85, 0));
+    deltaLeft.setLinespacing(0);
+    deltaLeftBuffer[0] = 0;
+    deltaLeft.setWildcard(deltaLeftBuffer);
+    deltaLeft.setTypedText(touchgfx::TypedText(T_TMP_DELTA));
+    deltaLeft.setVisible(false);
+    add(deltaLeft);
+
+    deltaRight.setPosition(140, 138, 80, 28);
+    deltaRight.setColor(touchgfx::Color::getColorFromRGB(85, 170, 255));
+    deltaRight.setLinespacing(0);
+    deltaRightBuffer[0] = 0;
+    deltaRight.setWildcard(deltaRightBuffer);
+    deltaRight.setTypedText(touchgfx::TypedText(T_TMP_DELTA));
+    deltaRight.setVisible(false);
+    add(deltaRight);
+
+    logLeft0.setPosition(30, 168, 84, 18);
+    logLeft0.setColor(touchgfx::Color::getColorFromRGB(255, 170, 85));
+    logLeft0.setLinespacing(0);
+    logLeft0Buffer[0] = 0;
+    logLeft0.setWildcard(logLeft0Buffer);
+    logLeft0.setTypedText(touchgfx::TypedText(T_TMP_LOG_R));
+    logLeft0.setVisible(false);
+    add(logLeft0);
+
+    logRight0.setPosition(126, 168, 84, 18);
+    logRight0.setColor(touchgfx::Color::getColorFromRGB(170, 255, 255));
+    logRight0.setLinespacing(0);
+    logRight0Buffer[0] = 0;
+    logRight0.setWildcard(logRight0Buffer);
+    logRight0.setTypedText(touchgfx::TypedText(T_TMP_LOG_L));
+    logRight0.setVisible(false);
+    add(logRight0);
+
+    logLeft1.setPosition(30, 185, 84, 18);
+    logLeft1.setColor(touchgfx::Color::getColorFromRGB(255, 170, 85));
+    logLeft1.setLinespacing(0);
+    logLeft1Buffer[0] = 0;
+    logLeft1.setWildcard(logLeft1Buffer);
+    logLeft1.setTypedText(touchgfx::TypedText(T_TMP_LOG_R));
+    logLeft1.setVisible(false);
+    add(logLeft1);
+
+    logRight1.setPosition(126, 185, 84, 18);
+    logRight1.setColor(touchgfx::Color::getColorFromRGB(170, 255, 255));
+    logRight1.setLinespacing(0);
+    logRight1Buffer[0] = 0;
+    logRight1.setWildcard(logRight1Buffer);
+    logRight1.setTypedText(touchgfx::TypedText(T_TMP_LOG_L));
+    logRight1.setVisible(false);
+    add(logRight1);
+
+    logLeft2.setPosition(30, 202, 84, 18);
+    logLeft2.setColor(touchgfx::Color::getColorFromRGB(255, 170, 85));
+    logLeft2.setLinespacing(0);
+    logLeft2Buffer[0] = 0;
+    logLeft2.setWildcard(logLeft2Buffer);
+    logLeft2.setTypedText(touchgfx::TypedText(T_TMP_LOG_R));
+    logLeft2.setVisible(false);
+    add(logLeft2);
+
+    logRight2.setPosition(126, 202, 84, 18);
+    logRight2.setColor(touchgfx::Color::getColorFromRGB(170, 255, 255));
+    logRight2.setLinespacing(0);
+    logRight2Buffer[0] = 0;
+    logRight2.setWildcard(logRight2Buffer);
+    logRight2.setTypedText(touchgfx::TypedText(T_TMP_LOG_L));
+    logRight2.setVisible(false);
+    add(logRight2);
+
+    hint.setPosition(40, 170, 160, 48);
+    hint.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
+    hint.setLinespacing(0);
+    hint.setTypedText(touchgfx::TypedText(T_TEXT_HINT));
+    add(hint);
+
+    menu.setPosition(0, 0, 240, 240);
+    menu.setVisible(false);
+    menuBg.setPosition(0, 0, 240, 240);
+    menuBg.setColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
+    menu.add(menuBg);
+
+    menuTitle.setPosition(40, 22, 160, 22);
+    menuTitle.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
+    menuTitle.setLinespacing(0);
+    menuTitle.setTypedText(touchgfx::TypedText(T_TEXT_MENU_TITLE));
+    menu.add(menuTitle);
+
+    menuCursor.setPosition(30, 52, 180, 30);
+    menuCursor.setColor(touchgfx::Color::getColorFromRGB(85, 85, 85));
+    menu.add(menuCursor);
+
+    menuRow0.setPosition(30, 54, 180, 28);
+    menuRow0.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    menuRow0.setLinespacing(0);
+    menuRow0.setTypedText(touchgfx::TypedText(T_TEXT_NEW_GAME));
+    menu.add(menuRow0);
+
+    menuRow1.setPosition(30, 84, 180, 28);
+    menuRow1.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    menuRow1.setLinespacing(0);
+    menuRow1Buffer[0] = 0;
+    menuRow1.setWildcard(menuRow1Buffer);
+    menuRow1.setTypedText(touchgfx::TypedText(T_TMP_START));
+    menu.add(menuRow1);
+
+    menuRow2.setPosition(30, 114, 180, 28);
+    menuRow2.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    menuRow2.setLinespacing(0);
+    menuRow2Buffer[0] = 0;
+    menuRow2.setWildcard(menuRow2Buffer);
+    menuRow2.setTypedText(touchgfx::TypedText(T_TMP_PLAYER1));
+    menu.add(menuRow2);
+
+    menuRow3.setPosition(30, 144, 180, 28);
+    menuRow3.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    menuRow3.setLinespacing(0);
+    menuRow3Buffer[0] = 0;
+    menuRow3.setWildcard(menuRow3Buffer);
+    menuRow3.setTypedText(touchgfx::TypedText(T_TMP_PLAYER2));
+    menu.add(menuRow3);
+
+    menuRow4.setPosition(30, 174, 180, 28);
+    menuRow4.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    menuRow4.setLinespacing(0);
+    menuRow4.setTypedText(touchgfx::TypedText(T_TEXT_EXIT));
+    menu.add(menuRow4);
+
+    menuHint.setPosition(40, 206, 160, 18);
+    menuHint.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
+    menuHint.setLinespacing(0);
+    menuHint.setTypedText(touchgfx::TypedText(T_TEXT_MENU_HINT));
+    menu.add(menuHint);
+
+    add(menu);
 }
 
 MainViewBase::~MainViewBase()
@@ -21,5 +218,5 @@ MainViewBase::~MainViewBase()
 
 void MainViewBase::setupScreen()
 {
-    buttons.initialize();
+
 }

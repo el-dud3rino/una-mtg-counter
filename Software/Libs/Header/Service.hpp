@@ -1,28 +1,29 @@
-#ifndef __SERVICE_HPP__
-#define __SERVICE_HPP__
+#ifndef SERVICE_HPP
+#define SERVICE_HPP
 
 #include "SDK/Kernel/KernelProviderService.hpp"
-#include "SDK/Interfaces/ISensorDataListener.hpp"
-#include "SDK/SensorLayer/SensorConnection.hpp"
-#include "SDK/SensorLayer/SensorDataBatch.hpp"
 
+#include "GameStore.hpp"
+
+/**
+ * @brief The background half of Mana Life: it keeps the game in a file.
+ *
+ * The GUI owns the game while it runs. The service only hands it the saved
+ * game when it starts and writes each state the GUI sends.
+ */
 class Service
 {
 public:
-    Service(SDK::Kernel& kernel);
-
-    virtual ~Service() = default;
+    explicit Service(SDK::Kernel &kernel);
 
     void run();
 
 private:
-    SDK::Kernel&             mKernel;
-    bool                     mGUIStarted;
+    SDK::Kernel        &mKernel;
+    ManaLife::GameStore mStore;
 
-    void onStartGUI();
-    void onStopGUI();
-
-    static uint32_t ParseVersion(const char* str);
+    void sendSavedGame();
+    void save(const ManaLife::GameState &state);
 };
 
-#endif
+#endif // SERVICE_HPP

@@ -1,0 +1,27 @@
+# Run 1 of 2 (see save-2.txt): left White, right Black, a few changes, then
+# Exit from the menu. Run with a shared fs folder:
+#   Tools/run-sim.sh Tests/sim/save-1.txt sim-out/save-1 sim-out/save-fs
+1000    press L1
++30     press R2
++150    release L1
++0      release R2
++300    click L2
++200    click L2
++200    click R1
++200    click R1
++200    click L2
++200    click R1
++200    click R2
++500    click L2
++150    click L2
++150    click L1
++3000   hold R2 1200
++3000   screenshot 01-before-exit
++0      press L1
++30     press R2
++150    release L1
++0      release R2
++300    click L1
++200    screenshot 02-exit-row
++0      click R1
++2000   exit

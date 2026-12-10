@@ -7,21 +7,20 @@
 class ModelListener
 {
 public:
-    ModelListener() : model(0) {}
-    
+    ModelListener() : model(nullptr) {}
+
     virtual ~ModelListener() {}
 
-    void bind(Model* m)
+    void bind(Model *m)
     {
         model = m;
     }
 
-    virtual void onIdleTimeout() {}
+    /** @brief Something on screen changed: a total, a change, the log or a setting. */
+    virtual void onGameChanged() {}
 
 protected:
-    Model* model;
-
-    
+    Model *model;
 };
 
 #endif // MODELLISTENER_HPP

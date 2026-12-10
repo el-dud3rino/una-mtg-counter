@@ -8,7 +8,10 @@
 #include <mvp/View.hpp>
 #include <gui/main_screen/MainPresenter.hpp>
 #include <touchgfx/widgets/Box.hpp>
-#include <gui/containers/ButtonsSet.hpp>
+#include <touchgfx/widgets/Image.hpp>
+#include <touchgfx/widgets/TextArea.hpp>
+#include <touchgfx/widgets/TextAreaWithWildcard.hpp>
+#include <touchgfx/containers/Container.hpp>
 
 class MainViewBase : public touchgfx::View<MainPresenter>
 {
@@ -26,7 +29,66 @@ protected:
      * Member Declarations
      */
     touchgfx::Box __background;
-    ButtonsSet buttons;
+    touchgfx::Box leftBg;
+    touchgfx::Box rightBg;
+    touchgfx::Box divider;
+    touchgfx::Image pipLeft;
+    touchgfx::Image pipRight;
+    touchgfx::TextArea plusLeft;
+    touchgfx::TextArea minusLeft;
+    touchgfx::TextArea plusRight;
+    touchgfx::TextArea minusRight;
+    touchgfx::TextAreaWithOneWildcard lifeLeft;
+    touchgfx::TextAreaWithOneWildcard lifeRight;
+    touchgfx::TextAreaWithOneWildcard deltaLeft;
+    touchgfx::TextAreaWithOneWildcard deltaRight;
+    touchgfx::TextAreaWithOneWildcard logLeft0;
+    touchgfx::TextAreaWithOneWildcard logRight0;
+    touchgfx::TextAreaWithOneWildcard logLeft1;
+    touchgfx::TextAreaWithOneWildcard logRight1;
+    touchgfx::TextAreaWithOneWildcard logLeft2;
+    touchgfx::TextAreaWithOneWildcard logRight2;
+    touchgfx::TextArea hint;
+    touchgfx::Container menu;
+    touchgfx::Box menuBg;
+    touchgfx::TextArea menuTitle;
+    touchgfx::Box menuCursor;
+    touchgfx::TextArea menuRow0;
+    touchgfx::TextAreaWithOneWildcard menuRow1;
+    touchgfx::TextAreaWithOneWildcard menuRow2;
+    touchgfx::TextAreaWithOneWildcard menuRow3;
+    touchgfx::TextArea menuRow4;
+    touchgfx::TextArea menuHint;
+
+    /*
+     * Wildcard Buffers
+     */
+    static const uint16_t LIFELEFT_SIZE = 5;
+    touchgfx::Unicode::UnicodeChar lifeLeftBuffer[LIFELEFT_SIZE];
+    static const uint16_t LIFERIGHT_SIZE = 5;
+    touchgfx::Unicode::UnicodeChar lifeRightBuffer[LIFERIGHT_SIZE];
+    static const uint16_t DELTALEFT_SIZE = 6;
+    touchgfx::Unicode::UnicodeChar deltaLeftBuffer[DELTALEFT_SIZE];
+    static const uint16_t DELTARIGHT_SIZE = 6;
+    touchgfx::Unicode::UnicodeChar deltaRightBuffer[DELTARIGHT_SIZE];
+    static const uint16_t LOGLEFT0_SIZE = 12;
+    touchgfx::Unicode::UnicodeChar logLeft0Buffer[LOGLEFT0_SIZE];
+    static const uint16_t LOGRIGHT0_SIZE = 12;
+    touchgfx::Unicode::UnicodeChar logRight0Buffer[LOGRIGHT0_SIZE];
+    static const uint16_t LOGLEFT1_SIZE = 12;
+    touchgfx::Unicode::UnicodeChar logLeft1Buffer[LOGLEFT1_SIZE];
+    static const uint16_t LOGRIGHT1_SIZE = 12;
+    touchgfx::Unicode::UnicodeChar logRight1Buffer[LOGRIGHT1_SIZE];
+    static const uint16_t LOGLEFT2_SIZE = 12;
+    touchgfx::Unicode::UnicodeChar logLeft2Buffer[LOGLEFT2_SIZE];
+    static const uint16_t LOGRIGHT2_SIZE = 12;
+    touchgfx::Unicode::UnicodeChar logRight2Buffer[LOGRIGHT2_SIZE];
+    static const uint16_t MENUROW1_SIZE = 4;
+    touchgfx::Unicode::UnicodeChar menuRow1Buffer[MENUROW1_SIZE];
+    static const uint16_t MENUROW2_SIZE = 8;
+    touchgfx::Unicode::UnicodeChar menuRow2Buffer[MENUROW2_SIZE];
+    static const uint16_t MENUROW3_SIZE = 8;
+    touchgfx::Unicode::UnicodeChar menuRow3Buffer[MENUROW3_SIZE];
 
 private:
 

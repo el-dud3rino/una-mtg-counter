@@ -11,30 +11,28 @@ class MainView;
 class MainPresenter : public touchgfx::Presenter, public ModelListener
 {
 public:
-    MainPresenter(MainView& v);
-
-    /**
-     * The activate function is called automatically when this screen is "switched in"
-     * (ie. made active). Initialization logic can be placed here.
-     */
-    virtual void activate();
-
-    /**
-     * The deactivate function is called automatically when this screen is "switched out"
-     * (ie. made inactive). Teardown functionality can be placed here.
-     */
-    virtual void deactivate();
-
+    MainPresenter(MainView &v);
     virtual ~MainPresenter() {}
 
-    void exit() {
-        model->exitApp();
-    }
+    void activate() override;
+    void deactivate() override;
+
+    void onGameChanged() override;
+
+    const ManaLife::Game &game() const { return model->game(); }
+
+    void adjust(uint8_t player, int16_t delta) { model->adjust(player, delta); }
+
+    void newGame()               { model->game().newGame(); model->save(); }
+    void cycleStartLife()        { model->game().cycleStartLife(); model->save(); }
+    void cycleMana(uint8_t p)    { model->game().cycleMana(p); model->save(); }
+    void save()                  { model->save(); }
+    void exit()                  { model->exitApp(); }
 
 private:
     MainPresenter();
 
-    MainView& view;
+    MainView &view;
 };
 
 #endif // MAINPRESENTER_HPP

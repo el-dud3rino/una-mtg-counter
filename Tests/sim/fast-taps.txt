@@ -1,0 +1,25 @@
+# Ten quick taps on each side, faster than the GUI's 10 frames a second can
+# take one key code a frame: every tap must count.
+1000    click L2
++120    click L2
++120    click L2
++120    click L2
++120    click L2
++120    click L2
++120    click L2
++120    click L2
++120    click L2
++120    click L2
++0      click R1
++120    click R1
++120    click R1
++120    click R1
++120    click R1
++120    click R1
++120    click R1
++120    click R1
++120    click R1
++120    click R1
++400    screenshot 01-ten-each
++3000   screenshot 02-logged
++0      exit
