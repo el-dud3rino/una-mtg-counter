@@ -33,8 +33,8 @@ MainView::MainView()
 void MainView::setupScreen()
 {
     MainViewBase::setupScreen();
-    picker.setVisible(false);   // the colour picker: work in progress
     showGame();
+    openPicker();
 }
 
 void MainView::tearDownScreen()
@@ -61,10 +61,13 @@ void MainView::handleKeyEvent(uint8_t key)
         if (key == b.press) {
             h = Hold{};
             h.down = true;
+            h.seen = true;
             // The game counts presses, not clicks: the kernel holds clicks
             // back whenever two buttons are down at once, and two players
-            // often press together.
-            if (!mMenuOpen) {
+            // often press together. The picker does too, for the same reason.
+            if (mPicking) {
+                pickKey(i);
+            } else if (!mMenuOpen) {
                 presenter->adjust(b.player, b.sign);
                 h.counted = true;
             }
@@ -95,11 +98,15 @@ void MainView::handleKeyEvent(uint8_t key)
             }
             if (mMenuOpen) {
                 menuKey(key);
-            } else if (!h.counted) {
+            } else if (!h.seen) {
                 // A click with no press before it. On the watch the press
-                // always comes first and has counted already; this is the
+                // always comes first and has acted already; this is the
                 // simulator's keyboard, whose 1-4 keys send only the click.
-                presenter->adjust(b.player, b.sign);
+                if (mPicking) {
+                    pickKey(i);
+                } else {
+                    presenter->adjust(b.player, b.sign);
+                }
             }
             return;
         }
@@ -123,10 +130,15 @@ void MainView::chord()
         if (h.counted && !mMenuOpen) {
             presenter->adjust(kButtons[i].player, -kButtons[i].sign * h.steps());
         }
+        if (h.picked != 0) {
+            presenter->cycleMana(kButtons[i].player, -h.picked);
+        }
         h.cancelled = true;
     }
 
-    if (mMenuOpen) {
+    if (mPicking) {
+        closePicker();
+    } else if (mMenuOpen) {
         closeMenu();
     } else {
         openMenu();
@@ -135,7 +147,7 @@ void MainView::chord()
 
 void MainView::handleTickEvent()
 {
-    if (mMenuOpen) {
+    if (mMenuOpen || mPicking) {
         return;
     }
 
@@ -166,6 +178,56 @@ void MainView::showGame()
     if (mMenuOpen) {
         showMenu();
     }
+    if (mPicking) {
+        showPicker();
+    }
+}
+
+
+// The colour picker
+
+void MainView::pickKey(uint8_t button)
+{
+    // Top steps back through the colours, bottom steps on: the arrows by the
+    // buttons point the way.
+    const ButtonMap &b = kButtons[button];
+    int8_t step = static_cast<int8_t>(-b.sign);
+    presenter->cycleMana(b.player, step);
+    mHold[button].picked = step;
+    showPicker();
+}
+
+void MainView::openPicker()
+{
+    mPicking = true;
+    picker.setVisible(true);
+    showPicker();
+}
+
+void MainView::closePicker()
+{
+    mPicking = false;
+    picker.setVisible(false);
+    picker.invalidate();
+    showGame();
+}
+
+void MainView::showPicker()
+{
+    const Game &game = presenter->game();
+    touchgfx::Box                     *bg[kPlayers]   = { &pickLeftBg, &pickRightBg };
+    touchgfx::Image                   *pip[kPlayers]  = { &pickPipLeft, &pickPipRight };
+    touchgfx::TextAreaWithOneWildcard *name[kPlayers] = { &pickNameLeft, &pickNameRight };
+    touchgfx::Unicode::UnicodeChar    *buf[kPlayers]  = { pickNameLeftBuffer, pickNameRightBuffer };
+
+    for (uint8_t p = 0; p < kPlayers; p++) {
+        const ManaLook &l = look(game.mana(p));
+        bg[p]->setColor(l.bg);
+        pip[p]->setBitmap(touchgfx::Bitmap(l.pipLarge));
+        touchgfx::Unicode::strncpy(buf[p], l.name, PICKNAMELEFT_SIZE);
+        name[p]->setColor(l.life);
+    }
+    picker.invalidate();
 }
 
 void MainView::showSide(uint8_t player)
@@ -290,6 +352,7 @@ void MainView::chooseMenuRow()
         case ROW_NEW_GAME:
             presenter->newGame();
             closeMenu();
+            openPicker();
             break;
         case ROW_START:
             presenter->cycleStartLife();

@@ -11,15 +11,21 @@ the two buttons on their side of the watch.
 | Held | Keeps going in fives: 5, 10, 15… |
 | Top left and bottom right together | Opens the menu (and closes it) |
 
+## Choosing colours
+
+The app opens on the colour picker, and so does a new game. Each player steps through white,
+blue, black, red and green with their own two buttons (top goes back, bottom goes on), both at
+once. Top left and bottom right together start the game. A game left unfinished comes back on
+its own colours, and starting it carries on where it was.
+
 ## The screen
 
 - **Totals:** large, in the player's colour, under the player's pip: a sun (white), a drop
   (blue), a skull (black), a flame (red) or a tree (green).
 - **The change being keyed in:** a run of presses on one side is one change. Its sum shows under
   the total (`-3`, `+6`) until that player's buttons have been left alone for 2.5 seconds.
-- **The log:** then the change goes into the log down the middle: the three newest changes, with
-  the total each one left, the newest brightest. Left player's entries sit left of the centre
-  line and right player's to the right, so the turns read top to bottom.
+- **The log:** then the change goes into that player's log, under their total: their three
+  newest changes, each with the total it left, the newest brightest.
 - Both players can press at the same time; every press counts.
 
 ## The menu
@@ -27,7 +33,8 @@ the two buttons on their side of the watch.
 Top left and bottom right together. Top left and bottom left move, top right chooses, bottom right
 goes back.
 
-- **New game:** both players back to the starting total, and the log cleared.
+- **New game:** both players back to the starting total, the logs cleared, and on to the
+  colour picker.
 - **Start at 20 / 30 / 40:** the starting total for the next new game.
 - **Left / Right:** the player's colour: white, blue, black, red or green.
 - **Exit:** leave the app.
@@ -95,7 +102,8 @@ cmake --build build
 ### Designer and the Windows simulator
 
 Open `Software/Apps/TouchGFX-GUI/ManaLifeGUI.touchgfx` in TouchGFX Designer 4.26.1 and press
-Run Simulator. Keys: `1`/`2` left top/bottom, `3`/`4` right top/bottom, `z` both menu buttons.
+Run Simulator. Keys: `1`/`2` left top/bottom, `3`/`4` right top/bottom, `z` both menu buttons
+(which also starts the game from the colour picker).
 
 After changing the layout or `texts.xml`, regenerate (F4 in Designer, or
 `C:\TouchGFX\4.26.1\designer\tgfx.exe generate -p ManaLifeGUI.touchgfx`). Never edit
@@ -106,7 +114,8 @@ After changing the layout or `texts.xml`, regenerate (F4 in Designer, or
 
 ### Art
 
-`python Tools/make_art.py` draws the five pips and the store icons, hard-edged in the panel's
+`python Tools/make_art.py` draws the five pips (40 px for the game, 80 px for the picker), the
+picker's arrows and the store icons, hard-edged in the panel's
 64 colours; `--mock FILE.png` also draws a picture of the screen. The colours are repeated in
 `gui/common/ManaPalette.hpp`: change both together, then regenerate.
 

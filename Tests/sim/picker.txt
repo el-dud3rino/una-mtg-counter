@@ -1,0 +1,28 @@
+# The colour picker: each player steps through the colours with their own
+# buttons, both at once; the chord starts the game on the chosen colours;
+# New game from the menu comes back to the picker.
+# Expect: 01 Red / Blue; 02 Green / White (left down 2, right up 2... see below);
+# 03 the game in those colours; 05 the picker again after New game.
+1000    screenshot 01-start
++0      press L2
++0      press R1
++80     release L2
++0      release R1
++150    click L2
++150    click R1
++300    screenshot 02-chosen
++0      press L1
++30     press R2
++100    release L1
++0      release R2
++400    screenshot 03-game
++0      click L2
++3000   press L1
++30     press R2
++100    release L1
++0      release R2
++300    click R1
++400    screenshot 04-new-game
++0      click L1
++300    screenshot 05-changed
++0      exit

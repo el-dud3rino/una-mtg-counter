@@ -1,5 +1,10 @@
 # Ten quick taps on each side, faster than the GUI's 10 frames a second can
 # take one key code a frame: every tap must count.
+# Start the game from the colour picker, keeping its colours.
+400     press L1
++30     press R2
++100    release L1
++0      release R2
 1000    click L2
 +120    click L2
 +120    click L2

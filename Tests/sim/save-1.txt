@@ -1,6 +1,11 @@
 # Run 1 of 2 (see save-2.txt): left White, right Black, a few changes, then
 # Exit from the menu. Run with a shared fs folder:
 #   Tools/run-sim.sh Tests/sim/save-1.txt sim-out/save-1 sim-out/save-fs
+# Start the game from the colour picker, keeping its colours.
+400     press L1
++30     press R2
++100    release L1
++0      release R2
 1000    press L1
 +30     press R2
 +150    release L1

@@ -1,4 +1,9 @@
 # Each colour on the left, against blue: a look at all five.
+# Start the game from the colour picker, keeping its colours.
+400     press L1
++30     press R2
++100    release L1
++0      release R2
 1000    click L2
 +150    click L2
 +150    click R1

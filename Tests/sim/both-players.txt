@@ -2,6 +2,11 @@
 # Expect: 01 left 15 / right 25, both still keying in; 02 the menu, over a
 # game still 15 / 25 (the chord counts for nothing); 03 the same totals, with
 # no new log line from the chord.
+# Start the game from the colour picker, keeping its colours.
+400     press L1
++30     press R2
++100    release L1
++0      release R2
 1000    press L2
 +0      press R1
 +80     release L2
