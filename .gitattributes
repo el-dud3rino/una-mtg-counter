@@ -1,2 +1,4 @@
 # The scripts run in Linux containers and in Git Bash: keep them LF everywhere.
 *.sh text eol=lf
+Dockerfile* text eol=lf
+Tests/sim/*.txt text eol=lf
