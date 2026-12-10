@@ -24,7 +24,7 @@ TEST(Game, StartsAtTwentyWithAnEmptyLog)
     Game g;
     EXPECT_EQ(g.life(0), 20);
     EXPECT_EQ(g.life(1), 20);
-    EXPECT_EQ(g.logCount(), 0);
+    EXPECT_TRUE(g.logsEmpty());
     EXPECT_FALSE(g.isActive(0));
     EXPECT_TRUE(Game::isValid(g.state()));
 }
@@ -38,7 +38,7 @@ TEST(Game, ARunOfPressesIsOneChange)
     EXPECT_EQ(g.life(0), 17);
     EXPECT_TRUE(g.isActive(0));
     EXPECT_EQ(g.pending(0), -3);
-    EXPECT_EQ(g.logCount(), 0);
+    EXPECT_EQ(g.logCount(0), 0);
 
     idle(g, Game::kCommitTicks - 1);
     EXPECT_TRUE(g.isActive(0));
@@ -46,10 +46,10 @@ TEST(Game, ARunOfPressesIsOneChange)
     EXPECT_TRUE(g.tick());
     EXPECT_FALSE(g.isActive(0));
     EXPECT_EQ(g.pending(0), 0);
-    ASSERT_EQ(g.logCount(), 1);
-    EXPECT_EQ(g.logEntry(0).player, 0);
-    EXPECT_EQ(g.logEntry(0).delta, -3);
-    EXPECT_EQ(g.logEntry(0).after, 17);
+    ASSERT_EQ(g.logCount(0), 1);
+    EXPECT_EQ(g.logCount(1), 0);
+    EXPECT_EQ(g.logEntry(0, 0).delta, -3);
+    EXPECT_EQ(g.logEntry(0, 0).after, 17);
 }
 
 TEST(Game, APressRestartsTheWait)
@@ -61,23 +61,38 @@ TEST(Game, APressRestartsTheWait)
     idle(g, Game::kCommitTicks - 1);
     EXPECT_TRUE(g.isActive(1));
     g.tick();
-    ASSERT_EQ(g.logCount(), 1);
-    EXPECT_EQ(g.logEntry(0).delta, 6);
-    EXPECT_EQ(g.logEntry(0).after, 26);
+    ASSERT_EQ(g.logCount(1), 1);
+    EXPECT_EQ(g.logEntry(1, 0).delta, 6);
+    EXPECT_EQ(g.logEntry(1, 0).after, 26);
 }
 
-TEST(Game, PlayersCommitSeparatelyNewestFirst)
+TEST(Game, EachPlayerHasTheirOwnLogNewestFirst)
 {
     Game g;
     g.adjust(0, -2);
     idle(g, 10);
     g.adjust(1, -4);
     idle(g, Game::kCommitTicks);
-    ASSERT_EQ(g.logCount(), 2);
-    EXPECT_EQ(g.logEntry(0).player, 1);
-    EXPECT_EQ(g.logEntry(0).delta, -4);
-    EXPECT_EQ(g.logEntry(1).player, 0);
-    EXPECT_EQ(g.logEntry(1).delta, -2);
+    g.adjust(0, -1);
+    g.commitAll();
+    ASSERT_EQ(g.logCount(0), 2);
+    ASSERT_EQ(g.logCount(1), 1);
+    EXPECT_EQ(g.logEntry(0, 0).delta, -1);
+    EXPECT_EQ(g.logEntry(0, 1).delta, -2);
+    EXPECT_EQ(g.logEntry(1, 0).delta, -4);
+}
+
+TEST(Game, OnePlayersRunDoesNotPushTheOthersOut)
+{
+    Game g;
+    g.adjust(1, 3);
+    g.commitAll();
+    for (int i = 0; i < 20; i++) {
+        g.adjust(0, -1);
+        g.commitAll();
+    }
+    ASSERT_EQ(g.logCount(1), 1);
+    EXPECT_EQ(g.logEntry(1, 0).after, 23);
 }
 
 TEST(Game, AChangeThatCancelsOutIsNotLogged)
@@ -86,7 +101,7 @@ TEST(Game, AChangeThatCancelsOutIsNotLogged)
     g.adjust(0, 1);
     g.adjust(0, -1);
     EXPECT_FALSE(g.commitAll());
-    EXPECT_EQ(g.logCount(), 0);
+    EXPECT_TRUE(g.logsEmpty());
     EXPECT_FALSE(g.isActive(0));
     EXPECT_EQ(g.life(0), 20);
 }
@@ -98,9 +113,9 @@ TEST(Game, TheLogKeepsTheNewestEntries)
         g.adjust(0, -1);
         g.commitAll();
     }
-    ASSERT_EQ(g.logCount(), kLogSize);
-    EXPECT_EQ(g.logEntry(0).after, 20 - (kLogSize + 3));
-    EXPECT_EQ(g.logEntry(kLogSize - 1).after, 20 - 4);
+    ASSERT_EQ(g.logCount(0), kLogSize);
+    EXPECT_EQ(g.logEntry(0, 0).after, 20 - (kLogSize + 3));
+    EXPECT_EQ(g.logEntry(0, kLogSize - 1).after, 20 - 4);
 }
 
 TEST(Game, TotalsStopAtTheLimitsAndTheChangeMatchesTheMove)
@@ -129,7 +144,7 @@ TEST(Game, NewGameUsesTheChosenStartingLife)
     g.newGame();
     EXPECT_EQ(g.life(0), 40);
     EXPECT_EQ(g.life(1), 40);
-    EXPECT_EQ(g.logCount(), 0);
+    EXPECT_TRUE(g.logsEmpty());
     g.cycleStartLife();
     EXPECT_EQ(g.startLife(), 20);
 }
@@ -142,6 +157,10 @@ TEST(Game, ManaCyclesRoundTheFive)
         g.cycleMana(1);
         EXPECT_LT(g.mana(1), MANA_COUNT);
     }
+    EXPECT_EQ(g.mana(1), first);
+    g.cycleMana(1, -1);
+    EXPECT_EQ(g.mana(1), (first + MANA_COUNT - 1) % MANA_COUNT);
+    g.cycleMana(1, 1);
     EXPECT_EQ(g.mana(1), first);
 }
 
@@ -184,8 +203,8 @@ TEST(GameStore, SavesAndLoadsTheGame)
     ASSERT_TRUE(h.restore(loaded));
     EXPECT_EQ(h.life(1), 14);
     EXPECT_EQ(h.mana(0), g.mana(0));
-    ASSERT_EQ(h.logCount(), 1);
-    EXPECT_EQ(h.logEntry(0).delta, -6);
+    ASSERT_EQ(h.logCount(1), 1);
+    EXPECT_EQ(h.logEntry(1, 0).delta, -6);
     EXPECT_FALSE(fx.fileSystem.exist(GameStore::kNewFile));
 }
 

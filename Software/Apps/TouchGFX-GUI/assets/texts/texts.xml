@@ -20,6 +20,9 @@
       <Text Id="TMP_START" Alignment="Center" TypographyId="Menu_20">
         <Translation Language="GB">Start at &lt;&gt;</Translation>
       </Text>
+      <Text Id="TMP_PICK_NAME" Alignment="Center" TypographyId="Menu_20">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
       <Text Id="TMP_PLAYER1" Alignment="Center" TypographyId="Menu_20">
         <Translation Language="GB">Left: &lt;&gt;</Translation>
       </Text>
@@ -36,6 +39,12 @@
       </Text>
       <Text Id="TEXT_HINT" Alignment="Center" TypographyId="Small_13">
         <Translation Language="GB">Press top left and&#10;bottom right together&#10;for the menu</Translation>
+      </Text>
+      <Text Id="TEXT_PICK_TITLE" Alignment="Center" TypographyId="Small_13">
+        <Translation Language="GB">CHOOSE COLOURS</Translation>
+      </Text>
+      <Text Id="TEXT_PICK_HINT" Alignment="Center" TypographyId="Small_13">
+        <Translation Language="GB">Top left + bottom right&#10;together to start</Translation>
       </Text>
       <Text Id="TEXT_MENU_TITLE" Alignment="Center" TypographyId="Small_13">
         <Translation Language="GB">MANA LIFE</Translation>

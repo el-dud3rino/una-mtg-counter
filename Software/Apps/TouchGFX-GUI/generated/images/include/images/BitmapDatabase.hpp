@@ -6,11 +6,18 @@
 #include <touchgfx/hal/Types.hpp>
 #include <touchgfx/Bitmap.hpp>
 
-const uint16_t BITMAP_PIP_BLACK_40X40_ID = 0;
-const uint16_t BITMAP_PIP_BLUE_40X40_ID = 1;
-const uint16_t BITMAP_PIP_GREEN_40X40_ID = 2;
-const uint16_t BITMAP_PIP_RED_40X40_ID = 3;
-const uint16_t BITMAP_PIP_WHITE_40X40_ID = 4;
+const uint16_t BITMAP_ARROWDOWN_14X9_ID = 0;
+const uint16_t BITMAP_ARROWUP_14X9_ID = 1;
+const uint16_t BITMAP_PIP_BLACK_40X40_ID = 2;
+const uint16_t BITMAP_PIP_BLUE_40X40_ID = 3;
+const uint16_t BITMAP_PIP_GREEN_40X40_ID = 4;
+const uint16_t BITMAP_PIP_RED_40X40_ID = 5;
+const uint16_t BITMAP_PIP_WHITE_40X40_ID = 6;
+const uint16_t BITMAP_PIPLARGE_BLACK_80X80_ID = 7;
+const uint16_t BITMAP_PIPLARGE_BLUE_80X80_ID = 8;
+const uint16_t BITMAP_PIPLARGE_GREEN_80X80_ID = 9;
+const uint16_t BITMAP_PIPLARGE_RED_80X80_ID = 10;
+const uint16_t BITMAP_PIPLARGE_WHITE_80X80_ID = 11;
 
 namespace BitmapDatabase
 {

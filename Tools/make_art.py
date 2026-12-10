@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draw Mana Life's bitmaps: a pip for each of the five colours, and the store
-icons. With --mock, also draw a picture of the main screen for checking the
+"""Draw Mana Life's bitmaps: a pip for each of the five colours (small for the
+game, large for the colour picker), the picker's arrows, and the store icons. With --mock, also draw a picture of the main screen for checking the
 design without the simulator.
 
 Run from anywhere:  python Tools/make_art.py [--mock FILE.png]
@@ -39,6 +39,9 @@ MANA = [
 ]
 
 PIP = 40
+PIP_LARGE = 80
+ARROW = (14, 9)
+ARROW_COLOUR = "#AAAAAA"
 SS = 8   # supersampling for the masks
 
 
@@ -135,6 +138,19 @@ def pip(name, pal, size=PIP):
     return img
 
 
+def arrow(up):
+    """A solid triangle for the picker's button hints, pointing up or down."""
+    w, h = ARROW
+    big = Image.new("L", (w * SS, h * SS), 0)
+    d = ImageDraw.Draw(big)
+    W, H = w * SS, h * SS
+    d.polygon([(0, H), (W / 2, 0), (W, H)] if up else [(0, 0), (W / 2, H), (W, 0)], fill=255)
+    mask = big.resize((w, h), Image.BOX).point(lambda v: 255 if v >= 128 else 0, "L")
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    img.paste(ARROW_COLOUR, (0, 0), mask)
+    return img
+
+
 def icon(size):
     """The store icon: the five pips round a ring, on black."""
     img = Image.new("RGBA", (size, size), (0, 0, 0, 255))
@@ -190,6 +206,9 @@ def main():
     os.makedirs(RESOURCES, exist_ok=True)
     for name, pal in MANA:
         pip(name, pal).save(os.path.join(IMAGES, f"Pip_{name}_{PIP}x{PIP}.png"))
+        pip(name, pal, PIP_LARGE).save(os.path.join(IMAGES, f"PipLarge_{name}_{PIP_LARGE}x{PIP_LARGE}.png"))
+    arrow(True).save(os.path.join(IMAGES, f"ArrowUp_{ARROW[0]}x{ARROW[1]}.png"))
+    arrow(False).save(os.path.join(IMAGES, f"ArrowDown_{ARROW[0]}x{ARROW[1]}.png"))
     icon(60).save(os.path.join(RESOURCES, "icon_60x60.png"))
     icon(30).save(os.path.join(RESOURCES, "icon_30x30.png"))
     if args.mock:

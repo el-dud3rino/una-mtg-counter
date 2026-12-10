@@ -33,6 +33,7 @@ MainView::MainView()
 void MainView::setupScreen()
 {
     MainViewBase::setupScreen();
+    picker.setVisible(false);   // the colour picker: work in progress
     showGame();
 }
 
@@ -210,18 +211,15 @@ void MainView::showLog()
     touchgfx::Unicode::UnicodeChar *leftBuf[kLogRows]  = { logLeft0Buffer, logLeft1Buffer, logLeft2Buffer };
     touchgfx::Unicode::UnicodeChar *rightBuf[kLogRows] = { logRight0Buffer, logRight1Buffer, logRight2Buffer };
 
-    for (uint8_t row = 0; row < kLogRows; row++) {
-        bool used = row < game.logCount();
-        uint8_t who = used ? game.logEntry(row).player : 0;
-
-        for (uint8_t p = 0; p < kPlayers; p++) {
+    // Each side shows its own newest changes, under its own total. The totals
+    // sit by the centre line and the changes outside, so the columns mirror.
+    for (uint8_t p = 0; p < kPlayers; p++) {
+        const ManaLook &l = look(game.mana(p));
+        for (uint8_t row = 0; row < kLogRows; row++) {
             touchgfx::TextAreaWithOneWildcard *t = logText(row, p);
-            bool shown = used && who == p;
+            bool shown = row < game.logCount(p);
             if (shown) {
-                const LogEntry &e = game.logEntry(row);
-                const ManaLook &l = look(game.mana(p));
-                // The totals sit by the centre line and the changes outside,
-                // so the two columns mirror each other.
+                const LogEntry &e = game.logEntry(p, row);
                 if (p == 0) {
                     touchgfx::Unicode::snprintf(leftBuf[row], LOGLEFT0_SIZE, "%+d  %d", e.delta, e.after);
                 } else {
@@ -236,7 +234,7 @@ void MainView::showLog()
 
     // Until something is logged, the log's place tells how to reach the menu.
     // The line between the halves would cut through it.
-    bool showHint = game.logCount() == 0 && !game.isActive(0) && !game.isActive(1);
+    bool showHint = game.logsEmpty() && !game.isActive(0) && !game.isActive(1);
     hint.setVisible(showHint);
     hint.invalidate();
     divider.setVisible(!showHint);

@@ -150,6 +150,73 @@ MainViewBase::MainViewBase()
     hint.setTypedText(touchgfx::TypedText(T_TEXT_HINT));
     add(hint);
 
+    picker.setPosition(0, 0, 240, 240);
+    pickLeftBg.setPosition(0, 0, 120, 240);
+    pickLeftBg.setColor(touchgfx::Color::getColorFromRGB(85, 0, 0));
+    picker.add(pickLeftBg);
+
+    pickRightBg.setPosition(121, 0, 119, 240);
+    pickRightBg.setColor(touchgfx::Color::getColorFromRGB(0, 0, 85));
+    picker.add(pickRightBg);
+
+    pickDivider.setPosition(120, 0, 1, 240);
+    pickDivider.setColor(touchgfx::Color::getColorFromRGB(85, 85, 85));
+    picker.add(pickDivider);
+
+    pickTitle.setPosition(40, 24, 160, 18);
+    pickTitle.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    pickTitle.setLinespacing(0);
+    pickTitle.setTypedText(touchgfx::TypedText(T_TEXT_PICK_TITLE));
+    picker.add(pickTitle);
+
+    pickUpLeft.setXY(14, 60);
+    pickUpLeft.setBitmap(touchgfx::Bitmap(BITMAP_ARROWUP_14X9_ID));
+    picker.add(pickUpLeft);
+
+    pickDownLeft.setXY(14, 172);
+    pickDownLeft.setBitmap(touchgfx::Bitmap(BITMAP_ARROWDOWN_14X9_ID));
+    picker.add(pickDownLeft);
+
+    pickUpRight.setXY(212, 60);
+    pickUpRight.setBitmap(touchgfx::Bitmap(BITMAP_ARROWUP_14X9_ID));
+    picker.add(pickUpRight);
+
+    pickDownRight.setXY(212, 172);
+    pickDownRight.setBitmap(touchgfx::Bitmap(BITMAP_ARROWDOWN_14X9_ID));
+    picker.add(pickDownRight);
+
+    pickPipLeft.setXY(20, 64);
+    pickPipLeft.setBitmap(touchgfx::Bitmap(BITMAP_PIPLARGE_RED_80X80_ID));
+    picker.add(pickPipLeft);
+
+    pickPipRight.setXY(140, 64);
+    pickPipRight.setBitmap(touchgfx::Bitmap(BITMAP_PIPLARGE_BLUE_80X80_ID));
+    picker.add(pickPipRight);
+
+    pickNameLeft.setPosition(0, 148, 120, 28);
+    pickNameLeft.setColor(touchgfx::Color::getColorFromRGB(255, 170, 85));
+    pickNameLeft.setLinespacing(0);
+    pickNameLeftBuffer[0] = 0;
+    pickNameLeft.setWildcard(pickNameLeftBuffer);
+    pickNameLeft.setTypedText(touchgfx::TypedText(T_TMP_PICK_NAME));
+    picker.add(pickNameLeft);
+
+    pickNameRight.setPosition(120, 148, 120, 28);
+    pickNameRight.setColor(touchgfx::Color::getColorFromRGB(170, 255, 255));
+    pickNameRight.setLinespacing(0);
+    pickNameRightBuffer[0] = 0;
+    pickNameRight.setWildcard(pickNameRightBuffer);
+    pickNameRight.setTypedText(touchgfx::TypedText(T_TMP_PICK_NAME));
+    picker.add(pickNameRight);
+
+    pickHint.setPosition(30, 186, 180, 36);
+    pickHint.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    pickHint.setLinespacing(0);
+    pickHint.setTypedText(touchgfx::TypedText(T_TEXT_PICK_HINT));
+    picker.add(pickHint);
+
+    add(picker);
+
     menu.setPosition(0, 0, 240, 240);
     menu.setVisible(false);
     menuBg.setPosition(0, 0, 240, 240);

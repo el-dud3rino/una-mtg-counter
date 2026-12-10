@@ -351,6 +351,185 @@
           },
           {
             "Type": "Container",
+            "Name": "picker",
+            "Width": 240,
+            "Height": 240,
+            "LockPosition": true,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "pickLeftBg",
+                "X": 0,
+                "Y": 0,
+                "Width": 120,
+                "Height": 240,
+                "LockPosition": true,
+                "Color": {
+                  "Red": 85
+                }
+              },
+              {
+                "Type": "Box",
+                "Name": "pickRightBg",
+                "X": 121,
+                "Y": 0,
+                "Width": 119,
+                "Height": 240,
+                "LockPosition": true,
+                "Color": {
+                  "Blue": 85
+                }
+              },
+              {
+                "Type": "Box",
+                "Name": "pickDivider",
+                "X": 120,
+                "Y": 0,
+                "Width": 1,
+                "Height": 240,
+                "LockPosition": true,
+                "Color": {
+                  "Red": 85,
+                  "Green": 85,
+                  "Blue": 85
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "pickTitle",
+                "X": 40,
+                "Y": 24,
+                "Width": 160,
+                "Height": 18,
+                "LockPosition": true,
+                "TextId": "TEXT_PICK_TITLE",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                }
+              },
+              {
+                "Type": "Image",
+                "Name": "pickUpLeft",
+                "X": 14,
+                "Y": 60,
+                "Width": 14,
+                "Height": 9,
+                "LockPosition": true,
+                "RelativeFilename": "ArrowUp_14x9.png"
+              },
+              {
+                "Type": "Image",
+                "Name": "pickDownLeft",
+                "X": 14,
+                "Y": 172,
+                "Width": 14,
+                "Height": 9,
+                "LockPosition": true,
+                "RelativeFilename": "ArrowDown_14x9.png"
+              },
+              {
+                "Type": "Image",
+                "Name": "pickUpRight",
+                "X": 212,
+                "Y": 60,
+                "Width": 14,
+                "Height": 9,
+                "LockPosition": true,
+                "RelativeFilename": "ArrowUp_14x9.png"
+              },
+              {
+                "Type": "Image",
+                "Name": "pickDownRight",
+                "X": 212,
+                "Y": 172,
+                "Width": 14,
+                "Height": 9,
+                "LockPosition": true,
+                "RelativeFilename": "ArrowDown_14x9.png"
+              },
+              {
+                "Type": "Image",
+                "Name": "pickPipLeft",
+                "X": 20,
+                "Y": 64,
+                "Width": 80,
+                "Height": 80,
+                "LockPosition": true,
+                "RelativeFilename": "PipLarge_red_80x80.png"
+              },
+              {
+                "Type": "Image",
+                "Name": "pickPipRight",
+                "X": 140,
+                "Y": 64,
+                "Width": 80,
+                "Height": 80,
+                "LockPosition": true,
+                "RelativeFilename": "PipLarge_blue_80x80.png"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "pickNameLeft",
+                "X": 0,
+                "Y": 148,
+                "Width": 120,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TMP_PICK_NAME",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 170,
+                  "Blue": 85
+                },
+                "Wildcard1": {
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "pickNameRight",
+                "X": 120,
+                "Y": 148,
+                "Width": 120,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TMP_PICK_NAME",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 170,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "Wildcard1": {
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "pickHint",
+                "X": 30,
+                "Y": 186,
+                "Width": 180,
+                "Height": 36,
+                "LockPosition": true,
+                "TextId": "TEXT_PICK_HINT",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                }
+              }
+            ]
+          },
+          {
+            "Type": "Container",
             "Name": "menu",
             "Width": 240,
             "Height": 240,

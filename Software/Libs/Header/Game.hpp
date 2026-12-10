@@ -11,7 +11,7 @@
  * A run of presses on one player's buttons is one change: the total moves at
  * once, and the run's sum is shown beside it until that player's buttons have
  * been left alone for kCommitTicks. Then the change is committed: it goes to
- * the top of the log, with the total it left.
+ * the top of that player's log, with the total it left.
  */
 
 #ifndef GAME_HPP
@@ -32,19 +32,17 @@ enum Mana : uint8_t {
 };
 
 constexpr uint8_t kPlayers     = 2;
-constexpr uint8_t kLogSize     = 8;     ///< Changes kept; the screen shows the newest few
+constexpr uint8_t kLogSize     = 6;     ///< Changes kept per player; the screen shows the newest few
 constexpr int16_t kMaxLife     = 999;   ///< Three digits fit each half of the screen
 constexpr int16_t kMinLife     = -99;
-constexpr uint8_t kVersion     = 1;     ///< Bumped whenever GameState's layout changes
+constexpr uint8_t kVersion     = 2;     ///< Bumped whenever GameState's layout changes
 
 /** @brief The starting totals offered: standard, two-headed/brawl, commander. */
 constexpr uint8_t kStartLives[] = { 20, 30, 40 };
 constexpr uint8_t kStartLifeCount = sizeof(kStartLives) / sizeof(kStartLives[0]);
 
-/** @brief One committed change: whose, by how much, and the total it left. */
+/** @brief One committed change: by how much, and the total it left. */
 struct LogEntry {
-    uint8_t player;
-    uint8_t pad;
     int16_t delta;
     int16_t after;
 };
@@ -61,9 +59,8 @@ struct GameState {
     uint8_t  startLife;             ///< One of kStartLives
     uint8_t  mana[kPlayers];        ///< Mana, per player
     int16_t  life[kPlayers];
-    uint8_t  logCount;              ///< Entries in use, newest first
-    uint8_t  pad;
-    LogEntry log[kLogSize];
+    uint8_t  logCount[kPlayers];    ///< Entries in use per player, newest first
+    LogEntry log[kPlayers][kLogSize];
 };
 
 class Game {
@@ -83,16 +80,12 @@ public:
     /** @brief True if @p s looks like a state this build wrote: right version, values in range. */
     static bool isValid(const GameState &s)
     {
-        if (s.version != kVersion || s.logCount > kLogSize || !isStartLife(s.startLife)) {
+        if (s.version != kVersion || !isStartLife(s.startLife)) {
             return false;
         }
         for (uint8_t p = 0; p < kPlayers; p++) {
-            if (s.mana[p] >= MANA_COUNT || s.life[p] < kMinLife || s.life[p] > kMaxLife) {
-                return false;
-            }
-        }
-        for (uint8_t i = 0; i < s.logCount; i++) {
-            if (s.log[i].player >= kPlayers) {
+            if (s.mana[p] >= MANA_COUNT || s.life[p] < kMinLife || s.life[p] > kMaxLife
+                || s.logCount[p] > kLogSize) {
                 return false;
             }
         }
@@ -113,13 +106,13 @@ public:
     /** @brief The state to save. Commit first if the change being keyed in should be in it. */
     const GameState &state() const { return mState; }
 
-    /** @brief Both players back to the starting total, with an empty log. */
+    /** @brief Both players back to the starting total, with empty logs. */
     void newGame()
     {
         for (uint8_t p = 0; p < kPlayers; p++) {
-            mState.life[p] = mState.startLife;
+            mState.life[p]     = mState.startLife;
+            mState.logCount[p] = 0;
         }
-        mState.logCount = 0;
         clearPending();
     }
 
@@ -146,7 +139,7 @@ public:
 
     /**
      * @brief One GUI tick: commits any change left alone for kCommitTicks.
-     * @return true if the log changed.
+     * @return true if a log changed.
      */
     bool tick()
     {
@@ -159,7 +152,7 @@ public:
         return changed;
     }
 
-    /** @brief Commit every change being keyed in now. @return true if the log changed. */
+    /** @brief Commit every change being keyed in now. @return true if a log changed. */
     bool commitAll()
     {
         bool changed = false;
@@ -181,16 +174,23 @@ public:
 
     uint8_t startLife() const { return mState.startLife; }
 
-    uint8_t logCount() const { return mState.logCount; }
+    uint8_t logCount(uint8_t player) const { return player < kPlayers ? mState.logCount[player] : 0; }
 
-    /** @brief Log entry @p i, 0 being the newest. */
-    const LogEntry &logEntry(uint8_t i) const { return mState.log[i < kLogSize ? i : 0]; }
+    /** @brief True if neither player has a change logged. */
+    bool logsEmpty() const { return mState.logCount[0] == 0 && mState.logCount[1] == 0; }
 
-    /** @brief The player's next colour, round the five. */
-    void cycleMana(uint8_t player)
+    /** @brief The player's log entry @p i, 0 being the newest. */
+    const LogEntry &logEntry(uint8_t player, uint8_t i) const
+    {
+        return mState.log[player < kPlayers ? player : 0][i < kLogSize ? i : 0];
+    }
+
+    /** @brief The player's next colour (or, with @p step -1, the one before), round the five. */
+    void cycleMana(uint8_t player, int8_t step = 1)
     {
         if (player < kPlayers) {
-            mState.mana[player] = static_cast<uint8_t>((mState.mana[player] + 1) % MANA_COUNT);
+            int m = (mState.mana[player] + step % MANA_COUNT + MANA_COUNT) % MANA_COUNT;
+            mState.mana[player] = static_cast<uint8_t>(m);
         }
     }
 
@@ -244,12 +244,13 @@ private:
             return false;
         }
 
-        uint8_t n = mState.logCount < kLogSize ? mState.logCount + 1 : kLogSize;
+        LogEntry *log = mState.log[p];
+        uint8_t   n   = mState.logCount[p] < kLogSize ? mState.logCount[p] + 1 : kLogSize;
         for (uint8_t i = n - 1; i > 0; i--) {
-            mState.log[i] = mState.log[i - 1];
+            log[i] = log[i - 1];
         }
-        mState.log[0]   = LogEntry{ p, 0, delta, mState.life[p] };
-        mState.logCount = n;
+        log[0]             = LogEntry{ delta, mState.life[p] };
+        mState.logCount[p] = n;
         return true;
     }
 };
