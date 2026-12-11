@@ -183,7 +183,7 @@ TEST(Game, CommanderOnlyInGamesStartingAtForty)
     EXPECT_EQ(g.gameLife(), 40);
 }
 
-TEST(Game, CommanderDamageIsLifeLostToo)
+TEST(Game, CommanderDamageIsCountedApartFromLife)
 {
     Game g;
     g.cyclePlayers();
@@ -192,23 +192,25 @@ TEST(Game, CommanderDamageIsLifeLostToo)
     g.cycleStartLife();
     g.newGame();
 
+    // Player 3's commander hits players 1 and 0; player 0's hits player 1.
     EXPECT_EQ(g.adjustCommander(1, 3, 5), 5);
     EXPECT_EQ(g.adjustCommander(1, 3, 2), 2);
+    EXPECT_EQ(g.adjustCommander(0, 3, 6), 6);
     EXPECT_EQ(g.adjustCommander(1, 0, 4), 4);
     EXPECT_EQ(g.commander(1, 3), 7);
+    EXPECT_EQ(g.commander(0, 3), 6);
     EXPECT_EQ(g.commander(1, 0), 4);
     EXPECT_EQ(g.commander(3, 1), 0);
     EXPECT_EQ(g.mostCommander(1), 7);
-    EXPECT_EQ(g.life(1), 29);
-    EXPECT_EQ(g.pending(1), -11);       // one run, as with the buttons
-    g.commitAll();
-    ASSERT_EQ(g.logCount(1), 1);
-    EXPECT_EQ(g.logEntry(1, 0).delta, -11);
 
-    // Taking it back gives the life back; never below nothing.
+    // Life is the life buttons' business alone.
+    EXPECT_EQ(g.life(1), 40);
+    EXPECT_FALSE(g.isActive(1));
+    EXPECT_TRUE(g.logsEmpty());
+
+    // Taking it back; never below nothing.
     EXPECT_EQ(g.adjustCommander(1, 0, -9), -4);
     EXPECT_EQ(g.commander(1, 0), 0);
-    EXPECT_EQ(g.life(1), 33);
 
     // Not from yourself, nor from a seat not in the game.
     EXPECT_EQ(g.adjustCommander(2, 2, 3), 0);
@@ -223,7 +225,7 @@ TEST(Game, CommanderDamageStopsAtItsLimit)
     Game g;
     g.adjustCommander(0, 1, 120);
     EXPECT_EQ(g.commander(0, 1), kMaxCommander);
-    EXPECT_EQ(g.life(0), 20 - kMaxCommander);
+    EXPECT_EQ(g.life(0), 20);
     EXPECT_TRUE(Game::isValid(g.state()));
 }
 

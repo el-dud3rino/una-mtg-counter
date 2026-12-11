@@ -34,7 +34,7 @@ constexpr int16_t kCmdrStep = 43;
 
 bool isLeft(uint8_t button) { return kButtons[button].player == 0; }
 
-enum MenuRow : uint8_t { ROW_NEW_GAME, ROW_PLAYERS, ROW_START, ROW_COLOURS, ROW_COMMANDER, ROW_EXIT };
+enum MenuRow : uint8_t { ROW_COMMANDER, ROW_NEW_GAME, ROW_PLAYERS, ROW_START, ROW_COLOURS, ROW_EXIT };
 
 const touchgfx::colortype kGrey    = Color::getColorFromRGB(0xAA, 0xAA, 0xAA);
 const touchgfx::colortype kDark    = Color::getColorFromRGB(0x55, 0x55, 0x55);
@@ -99,7 +99,17 @@ void MainView::handleKeyEvent(uint8_t key)
     // The kernel's own chord code. It comes after both presses, so the chord
     // has usually fired already, from them.
     if (key == Btn::L1R2) {
+        bool anyDown = false;
+        for (const auto &o : mHold) {
+            anyDown |= o.down;
+        }
         chord();
+        // With no button down there will be no release to clear the latch:
+        // the simulator's z key sends only this code. Clear it now, or the
+        // next z is ignored.
+        if (!anyDown) {
+            mChordFired = false;
+        }
         return;
     }
 
@@ -148,8 +158,7 @@ void MainView::handleKeyEvent(uint8_t key)
                 // One person works this screen, so clicks will do.
                 cmdrKey(i);
             } else if (isTable() && !isLeft(i)) {
-                // Choosing the seat: on the click, so that bottom right held
-                // can mean something else.
+                // Choosing the seat. One person does it, so the click will do.
                 selectSeat(kButtons[i].sign);
             } else if (!h.seen) {
                 // A click with no press before it. On the watch the press
@@ -234,15 +243,6 @@ void MainView::chord()
 void MainView::handleTickEvent()
 {
     if (mMenuOpen || mCmdrOpen) {
-        return;
-    }
-
-    // At a table, bottom right held opens commander damage for the chosen seat.
-    Hold &r2 = mHold[kR2];
-    if (isTable() && !mPicking && r2.down && !r2.cancelled && presenter->game().hasCommander()
-        && ++r2.ticks >= kHoldStart) {
-        r2.cancelled = true;
-        openCommander(mSelected);
         return;
     }
 
@@ -603,14 +603,14 @@ void MainView::buildCommander()
     cmdr.add(cmdrBg);
     cmdr.add(cmdrBand);
 
-    setText(cmdrTitle, T_TEXT_CMDR_TITLE, 40, 16, 160, 18, kGrey);
-    cmdrSeat.setXY(64, 44);
-    cmdrPip.setXY(96, 36);
-    setText(cmdrLife, T_TMP_SEAT_DELTA, cmdrLifeBuf, 140, 45, 50, 24);
+    // The player first, then the title under them, so it reads down the
+    // screen: this player, damage taken by them, from each commander below.
+    cmdrSeat.setXY(84, 16);
+    cmdrPip.setXY(116, 8);
+    setText(cmdrTitle, T_TEXT_CMDR_TITLE, 40, 54, 160, 18, kGrey);
     cmdr.add(cmdrTitle);
     cmdr.add(cmdrSeat);
     cmdr.add(cmdrPip);
-    cmdr.add(cmdrLife);
 
     // An outline, so the seat maps' grey still shows inside it.
     cmdrCursor.setColor(Color::getColorFromRGB(0, 0, 0));
@@ -665,7 +665,10 @@ void MainView::closeCommander()
     cmdr.setVisible(false);
     cmdr.invalidate();
     // Back at the table on the seat last looked at.
-    mSelected = mCmdrPlayer;
+    presenter->save();
+    if (isTable()) {
+        mSelected = mCmdrPlayer;
+    }
     showGame();
 }
 
@@ -703,9 +706,6 @@ void MainView::showCommander()
     cmdrBand.setColor(l.bg);
     cmdrSeat.setBitmap(touchgfx::Bitmap(seatMap(n, mCmdrPlayer)));
     cmdrPip.setBitmap(touchgfx::Bitmap(l.pip));
-    touchgfx::Unicode::snprintf(cmdrLifeBuf, sizeof(cmdrLifeBuf) / sizeof(cmdrLifeBuf[0]), "%d",
-                                game.life(mCmdrPlayer));
-    cmdrLife.setColor(l.life);
 
     for (uint8_t r = 0; r < kCmdrRows; r++) {
         bool shown = r < n - 1;
@@ -733,7 +733,8 @@ void MainView::openMenu()
 {
     presenter->save();
     mMenuOpen   = true;
-    mMenuCursor = ROW_NEW_GAME;
+    // Commander is first, so in a game at 40 it is the chord and top right.
+    mMenuCursor = presenter->game().hasCommander() ? ROW_COMMANDER : ROW_NEW_GAME;
     menu.setVisible(true);
     showMenu();
     menu.invalidate();
@@ -792,7 +793,9 @@ void MainView::chooseMenuRow()
         case ROW_COMMANDER:
             if (presenter->game().hasCommander()) {
                 closeMenu();
-                openCommander(isTable() ? mSelected : 0);
+                // The chosen seat is the one just hit: the screen counts the
+                // damage it has taken. With two, the last one looked at.
+                openCommander(isTable() ? mSelected : mCmdrPlayer);
             }
             break;
         case ROW_EXIT:
@@ -807,11 +810,11 @@ void MainView::showMenu()
 {
     const Game &game = presenter->game();
 
-    touchgfx::Unicode::snprintf(menuRow1Buffer, MENUROW1_SIZE, "%d", game.nextPlayers());
-    touchgfx::Unicode::snprintf(menuRow2Buffer, MENUROW2_SIZE, "%d", game.startLife());
+    touchgfx::Unicode::snprintf(menuRow2Buffer, MENUROW2_SIZE, "%d", game.nextPlayers());
+    touchgfx::Unicode::snprintf(menuRow3Buffer, MENUROW3_SIZE, "%d", game.startLife());
 
     // Commander damage is counted only in games that started at 40.
-    menuRow4.setColor(game.hasCommander() ? kWhite : kDark);
+    menuRow0.setColor(game.hasCommander() ? kWhite : kDark);
 
     menuCursor.setY(menuRow0.getY() - 2 + mMenuCursor * (menuRow1.getY() - menuRow0.getY()));
     menu.invalidate();

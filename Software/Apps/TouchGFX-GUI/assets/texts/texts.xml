@@ -68,7 +68,7 @@
         <Translation Language="GB">Commander</Translation>
       </Text>
       <Text Id="TEXT_CMDR_TITLE" Alignment="Center" TypographyId="Small_13">
-        <Translation Language="GB">COMMANDER DAMAGE</Translation>
+        <Translation Language="GB">DAMAGE TAKEN BY</Translation>
       </Text>
       <Text Id="TEXT_CMDR_DONE" Alignment="Center" TypographyId="Small_13">
         <Translation Language="GB">done</Translation>

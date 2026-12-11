@@ -23,7 +23,7 @@
  * three, the third seat has the bottom half), and one seat is chosen at a time.
  * - Top left +1, bottom left -1 to the chosen seat, held as above.
  * - Top right chooses the next seat round the table, bottom right the one
- *   before. Bottom right held opens commander damage for the chosen seat.
+ *   before.
  *
  * Either way:
  * - Top left and bottom right together open the menu, where the top right
@@ -32,8 +32,9 @@
  *   players each steps through the colours with their own buttons; at a table
  *   the left buttons step the chosen seat's colour and the right ones choose
  *   the seat. The same two buttons together start the game.
- * - In games that start at 40, the commander damage screen counts the damage
- *   each player has taken from each other player's commander.
+ * - In games that start at 40, the commander damage screen (first in the
+ *   menu) counts the damage the chosen player has taken from each other
+ *   player's commander, apart from life. 21 from one commander is lethal.
  *
  * The two-player screen is drawn in the Designer; the table and the commander
  * damage screen are built here, since their layout depends on the players.
@@ -135,8 +136,6 @@ private:
     touchgfx::TextArea                cmdrTitle;
     touchgfx::Image                   cmdrSeat;
     touchgfx::Image                   cmdrPip;
-    touchgfx::TextAreaWithOneWildcard cmdrLife;
-    touchgfx::Unicode::UnicodeChar    cmdrLifeBuf[5];
     touchgfx::BoxWithBorder           cmdrCursor;
     touchgfx::Image                   cmdrRowSeat[kCmdrRows];
     touchgfx::Image                   cmdrRowPip[kCmdrRows];

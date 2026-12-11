@@ -15,8 +15,8 @@
  * the top of that player's log, with the total it left.
  *
  * Commander damage is kept per pair of players: who took it, and whose
- * commander dealt it. Damage is life lost too, so it moves the total as well,
- * as one more change in that player's run.
+ * commander dealt it. It is counted apart from life: the totals are kept by
+ * the life buttons alone.
  */
 
 #ifndef GAME_HPP
@@ -263,9 +263,8 @@ public:
     }
 
     /**
-     * @brief Commander damage to @p player from @p source's commander. The
-     *        total moves the other way by as much, as part of the player's
-     *        run of presses. Never below 0 or above kMaxCommander.
+     * @brief Commander damage to @p player from @p source's commander, never
+     *        below 0 or above kMaxCommander. Life is left as it is.
      * @return The damage actually added (negative if taken off).
      */
     int16_t adjustCommander(uint8_t player, uint8_t source, int16_t delta)
@@ -282,7 +281,6 @@ public:
         }
         int16_t applied = static_cast<int16_t>(v - mState.commander[player][source]);
         mState.commander[player][source] = static_cast<uint8_t>(v);
-        adjust(player, static_cast<int16_t>(-applied));
         return applied;
     }
 

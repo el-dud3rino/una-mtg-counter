@@ -1,5 +1,6 @@
-# Commander damage with two players, reached from the menu (games at 40 only).
-# 21 from one commander shows as lethal, on its screen and by the pip.
+# Commander damage with two players (games at 40 only), from the menu: the
+# left player takes 21 from the right player's commander, which shows
+# lethal, on its screen and by the left player's pip. Life is left alone.
 1000    press L1
 +30     press R2
 +100    release L1
@@ -8,13 +9,13 @@
 +30     press R2
 +100    release L1
 +0      release R2
-+300    click L2
-+100    click L2
-+100    click R1
-+100    click R1
-+100    click L1
-+100    click L1
-+100    click R1
++150    click L2
++150    click L2
++150    click R1
++150    click R1
++150    click L1
++150    click L1
++150    click R1
 +300    press L1
 +30     press R2
 +100    release L1
@@ -23,33 +24,29 @@
 +30     press R2
 +100    release L1
 +0      release R2
-+300    click L2
-+100    click L2
-+100    click L2
-+100    click L2
 +300    screenshot 01-menu
-+0      click R1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
-+100    click L1
++150    click R1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
++150    click L1
 +300    screenshot 02-lethal
 +0      click R1
 +300    screenshot 03-other

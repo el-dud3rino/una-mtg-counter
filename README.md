@@ -27,13 +27,13 @@ watch.
 ## Three or four players
 
 The screen becomes a table: one corner per seat, round clockwise from the top left. With three,
-the third seat has the bottom half. One seat is chosen at a time, marked by a bar under its total.
+the third seat has the bottom half. One seat is chosen at a time, marked by a bar under its total:
+the player whose turn it is.
 
 | Button | Does |
 |---|---|
 | Top left / bottom left | Chosen seat +1 / −1 (held: in fives) |
 | Top right / bottom right | Choose the next seat round the table / the one before |
-| Bottom right held | Commander damage for the chosen seat (games at 40) |
 | Top left and bottom right together | Opens the menu (and closes it) |
 
 While a change is being keyed in, its sum shows in place of the seat's pip. Under the total is
@@ -41,17 +41,20 @@ the seat's last three changes, newest first.
 
 ## Commander damage
 
-In games that start at 40, each player's damage from each other player's commander is counted on
-its own screen: from the menu (**Commander**), or at a table by holding bottom right.
+In games that start at 40, the damage each commander deals to each other player is counted on its
+own screen, apart from life. Top left and bottom right together open the menu on **Commander**;
+top right opens it.
 
-- The top shows whose damage it is: their seat on a small map of the table, their pip, and their
-  total.
-- Below, one row per other player: their seat, their pip and the damage their commander has dealt.
-- Top left / bottom left: +1 / −1 on the chosen row. Damage is life lost too, so the total moves
-  with it and the change goes into the log as usual.
+- It opens on the player who took the damage: at a table, the chosen seat (the one whose life you
+  just lowered); with two players, the one looked at last. The top shows them: their seat on a
+  small map of the table, and their pip.
+- Below, one row per other player: their seat, their pip, and the damage their commander has dealt
+  the player at the top.
+- Top left / bottom left: +1 / −1 on the chosen row. Life is not touched: the totals are kept with
+  the life buttons as usual.
 - Top right: the next row; after the last, on to the next player's damage. Bottom right: done.
-- 21 from one commander turns red. Back on the game screen, `C14` by a player's pip is the most
-  they have taken from one commander.
+- 21 from one commander turns red: that player is out. Back on the game screen, `C14` by a
+  player's pip is the most they have taken from one commander.
 
 ## Choosing colours
 
@@ -66,11 +69,12 @@ own colours, and starting it carries on where it was.
 Top left and bottom right together. Top left and bottom left move, top right chooses, bottom right
 goes back.
 
+- **Commander:** the commander damage screen (games that started at 40; greyed out otherwise,
+  and the menu then opens on New game).
 - **New game:** everyone back to the starting total, logs and commander damage cleared, and on to
   the colour picker.
 - **Players: 2 / 3 / 4** and **Start at 20 / 30 / 40:** for the next new game.
 - **Colours:** the colour picker, keeping the game.
-- **Commander:** the commander damage screen (games that started at 40; greyed out otherwise).
 - **Exit:** leave the app.
 
 The game is saved as it goes. Leaving the app, or the watch suspending it, loses nothing: it
