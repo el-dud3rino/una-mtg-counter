@@ -45,6 +45,14 @@ void Model::adjust(uint8_t player, int16_t delta)
     changed();
 }
 
+void Model::adjustCommander(uint8_t player, uint8_t source, int16_t delta)
+{
+    mTouched = true;
+    if (mGame.adjustCommander(player, source, delta) != 0) {
+        changed();
+    }
+}
+
 void Model::save()
 {
     mGame.commitAll();

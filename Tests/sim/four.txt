@@ -1,0 +1,46 @@
+# Four players, starting at 40: the menu sets it up, the picker colours each
+# seat, the left buttons work the chosen seat and the right ones move round.
+# Expect: 02 menu reading Players 4, Start at 40; 03 picker as a table;
+# 04 the game; 05 changes at three seats, one being keyed in.
+1000    press L1
++30     press R2
++100    release L1
++0      release R2
++300    press L1
++30     press R2
++100    release L1
++0      release R2
++300    click L2
++100    click R1
++100    click R1
++100    click L2
++100    click R1
++100    click R1
++300    screenshot 02-menu
++0      click L1
++100    click L1
++100    click R1
++400    screenshot 03-picker
++0      click L2
++100    click R1
++100    click L2
++100    click L2
++100    click R1
++100    click L1
++300    screenshot 03b-picked
++0      press L1
++30     press R2
++100    release L1
++0      release R2
++400    screenshot 04-game
++0      click L2
++100    click L2
++100    click L2
++3000   click R1
++100    press L1
++1600   release L1
++3000   click R1
++100    click L2
++300    screenshot 05-played
++3000   screenshot 06-logged
++0      exit

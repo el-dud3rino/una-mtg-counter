@@ -70,8 +70,9 @@ protected:
     touchgfx::TextArea menuRow0;
     touchgfx::TextAreaWithOneWildcard menuRow1;
     touchgfx::TextAreaWithOneWildcard menuRow2;
-    touchgfx::TextAreaWithOneWildcard menuRow3;
+    touchgfx::TextArea menuRow3;
     touchgfx::TextArea menuRow4;
+    touchgfx::TextArea menuRow5;
     touchgfx::TextArea menuHint;
 
     /*
@@ -101,12 +102,10 @@ protected:
     touchgfx::Unicode::UnicodeChar pickNameLeftBuffer[PICKNAMELEFT_SIZE];
     static const uint16_t PICKNAMERIGHT_SIZE = 8;
     touchgfx::Unicode::UnicodeChar pickNameRightBuffer[PICKNAMERIGHT_SIZE];
-    static const uint16_t MENUROW1_SIZE = 4;
+    static const uint16_t MENUROW1_SIZE = 3;
     touchgfx::Unicode::UnicodeChar menuRow1Buffer[MENUROW1_SIZE];
-    static const uint16_t MENUROW2_SIZE = 8;
+    static const uint16_t MENUROW2_SIZE = 4;
     touchgfx::Unicode::UnicodeChar menuRow2Buffer[MENUROW2_SIZE];
-    static const uint16_t MENUROW3_SIZE = 8;
-    touchgfx::Unicode::UnicodeChar menuRow3Buffer[MENUROW3_SIZE];
 
 private:
 

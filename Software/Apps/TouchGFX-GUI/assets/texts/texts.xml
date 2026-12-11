@@ -23,11 +23,20 @@
       <Text Id="TMP_PICK_NAME" Alignment="Center" TypographyId="Menu_20">
         <Translation Language="GB">&lt;&gt;</Translation>
       </Text>
-      <Text Id="TMP_PLAYER1" Alignment="Center" TypographyId="Menu_20">
-        <Translation Language="GB">Left: &lt;&gt;</Translation>
+      <Text Id="TMP_PLAYERS" Alignment="Center" TypographyId="Menu_20">
+        <Translation Language="GB">Players: &lt;&gt;</Translation>
       </Text>
-      <Text Id="TMP_PLAYER2" Alignment="Center" TypographyId="Menu_20">
-        <Translation Language="GB">Right: &lt;&gt;</Translation>
+      <Text Id="TMP_SEAT_LIFE" Alignment="Center" TypographyId="Life_40">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="TMP_SEAT_LINE" Alignment="Center" TypographyId="Log_15">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="TMP_SEAT_DELTA" Alignment="Center" TypographyId="Delta_22">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+      <Text Id="TMP_CMDR_VALUE" Alignment="Right" TypographyId="Delta_22">
+        <Translation Language="GB">&lt;&gt;</Translation>
       </Text>
     </TextGroup>
     <TextGroup Id="Text">
@@ -52,6 +61,18 @@
       <Text Id="TEXT_NEW_GAME" Alignment="Center" TypographyId="Menu_20">
         <Translation Language="GB">New game</Translation>
       </Text>
+      <Text Id="TEXT_COLOURS" Alignment="Center" TypographyId="Menu_20">
+        <Translation Language="GB">Colours</Translation>
+      </Text>
+      <Text Id="TEXT_COMMANDER" Alignment="Center" TypographyId="Menu_20">
+        <Translation Language="GB">Commander</Translation>
+      </Text>
+      <Text Id="TEXT_CMDR_TITLE" Alignment="Center" TypographyId="Small_13">
+        <Translation Language="GB">COMMANDER DAMAGE</Translation>
+      </Text>
+      <Text Id="TEXT_CMDR_DONE" Alignment="Center" TypographyId="Small_13">
+        <Translation Language="GB">done</Translation>
+      </Text>
       <Text Id="TEXT_EXIT" Alignment="Center" TypographyId="Menu_20">
         <Translation Language="GB">Exit</Translation>
       </Text>
@@ -62,8 +83,9 @@
   </Texts>
   <Typographies>
     <Typography Id="Life_64" Font="Poppins-SemiBold.ttf" Size="64" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-" />
+    <Typography Id="Life_40" Font="Poppins-SemiBold.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-" />
     <Typography Id="Delta_22" Font="Poppins-SemiBold.ttf" Size="22" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789+-" />
-    <Typography Id="Log_15" Font="Poppins-Medium.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789+- " />
+    <Typography Id="Log_15" Font="Poppins-Medium.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789+- C" />
     <Typography Id="Menu_20" Font="Poppins-SemiBold.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789 WhiteBluBackRdGrn" />
     <Typography Id="Small_13" Font="Poppins-Medium.ttf" Size="13" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
   </Typographies>

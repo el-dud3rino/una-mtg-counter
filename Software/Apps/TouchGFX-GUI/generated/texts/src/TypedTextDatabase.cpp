@@ -6,6 +6,7 @@
 #include <texts/TypedTextDatabase.hpp>
 
 extern touchgfx::GeneratedFont& getFont_Poppins_SemiBold_64_2bpp();
+extern touchgfx::GeneratedFont& getFont_Poppins_SemiBold_40_2bpp();
 extern touchgfx::GeneratedFont& getFont_Poppins_SemiBold_22_2bpp();
 extern touchgfx::GeneratedFont& getFont_Poppins_Medium_15_2bpp();
 extern touchgfx::GeneratedFont& getFont_Poppins_SemiBold_20_2bpp();
@@ -13,6 +14,7 @@ extern touchgfx::GeneratedFont& getFont_Poppins_Medium_13_2bpp();
 
 const touchgfx::Font* touchgfx_fonts[] = {
     &(getFont_Poppins_SemiBold_64_2bpp()),
+    &(getFont_Poppins_SemiBold_40_2bpp()),
     &(getFont_Poppins_SemiBold_22_2bpp()),
     &(getFont_Poppins_Medium_15_2bpp()),
     &(getFont_Poppins_SemiBold_20_2bpp()),
@@ -25,22 +27,29 @@ extern const touchgfx::TypedText::TypedTextData* const typedTextDatabaseArray[];
 TEXT_LOCATION_FLASH_PRAGMA
 const touchgfx::TypedText::TypedTextData typedText_database_DEFAULT[] TEXT_LOCATION_FLASH_ATTRIBUTE = {
     { 0, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 2, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 3, touchgfx::RIGHT, touchgfx::TEXT_DIRECTION_LTR },
+    { 3, touchgfx::LEFT, touchgfx::TEXT_DIRECTION_LTR },
+    { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
     { 1, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 3, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 2, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
     { 2, touchgfx::RIGHT, touchgfx::TEXT_DIRECTION_LTR },
-    { 2, touchgfx::LEFT, touchgfx::TEXT_DIRECTION_LTR },
-    { 3, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 3, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 3, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 3, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 1, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 1, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 2, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 2, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 5, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 5, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 5, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 5, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
     { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
     { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
     { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 5, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
+    { 5, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
     { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 3, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 3, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR },
-    { 4, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR }
+    { 5, touchgfx::CENTER, touchgfx::TEXT_DIRECTION_LTR }
 };
 
 const touchgfx::TypedText::TypedTextData* const typedTextDatabaseArray[] = {
@@ -79,16 +88,19 @@ void resetFont(touchgfx::FontId fontId)
         touchgfx_fonts[0] = &(getFont_Poppins_SemiBold_64_2bpp());
         break;
     case 1:
-        touchgfx_fonts[1] = &(getFont_Poppins_SemiBold_22_2bpp());
+        touchgfx_fonts[1] = &(getFont_Poppins_SemiBold_40_2bpp());
         break;
     case 2:
-        touchgfx_fonts[2] = &(getFont_Poppins_Medium_15_2bpp());
+        touchgfx_fonts[2] = &(getFont_Poppins_SemiBold_22_2bpp());
         break;
     case 3:
-        touchgfx_fonts[3] = &(getFont_Poppins_SemiBold_20_2bpp());
+        touchgfx_fonts[3] = &(getFont_Poppins_Medium_15_2bpp());
         break;
     case 4:
-        touchgfx_fonts[4] = &(getFont_Poppins_Medium_13_2bpp());
+        touchgfx_fonts[4] = &(getFont_Poppins_SemiBold_20_2bpp());
+        break;
+    case 5:
+        touchgfx_fonts[5] = &(getFont_Poppins_Medium_13_2bpp());
         break;
     }
 }

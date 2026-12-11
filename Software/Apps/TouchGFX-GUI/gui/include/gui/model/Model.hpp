@@ -42,6 +42,9 @@ public:
     /** @brief A player's buttons were pressed. */
     void adjust(uint8_t player, int16_t delta);
 
+    /** @brief Commander damage to @p player from @p source's commander (and life with it). */
+    void adjustCommander(uint8_t player, uint8_t source, int16_t delta);
+
     /** @brief Commit what is being keyed in and save. */
     void save();
 

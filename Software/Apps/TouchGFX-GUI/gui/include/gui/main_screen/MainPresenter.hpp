@@ -25,6 +25,11 @@ public:
 
     void newGame()               { model->game().newGame(); model->save(); }
     void cycleStartLife()        { model->game().cycleStartLife(); model->save(); }
+    void cyclePlayers()          { model->game().cyclePlayers(); model->save(); }
+    void adjustCommander(uint8_t player, uint8_t source, int16_t delta)
+    {
+        model->adjustCommander(player, source, delta);
+    }
     void cycleMana(uint8_t p, int8_t step = 1) { model->game().cycleMana(p, step); model->save(); }
     void save()                  { model->save(); }
     void exit()                  { model->exitApp(); }

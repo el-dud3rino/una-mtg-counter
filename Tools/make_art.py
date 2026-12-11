@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Draw Mana Life's bitmaps: a pip for each of the five colours (small for the
-game, large for the colour picker), the picker's arrows, and the store icons. With --mock, also draw a picture of the main screen for checking the
-design without the simulator.
+"""Draw Mana Life's bitmaps: a pip for each of the five colours (in three
+sizes: the two-player game, the colour picker, and the three- and four-player
+game), the picker's arrows, the seat maps of the commander damage screen, and
+the store icons. With --mock, also draw a picture of the main screen for
+checking the design without the simulator.
 
 Run from anywhere:  python Tools/make_art.py [--mock FILE.png]
 
@@ -40,6 +42,10 @@ MANA = [
 
 PIP = 40
 PIP_LARGE = 80
+PIP_SMALL = 24
+SEAT = 24
+SEAT_ON = "#FFFFFF"
+SEAT_OFF = "#555555"
 ARROW = (14, 9)
 ARROW_COLOUR = "#AAAAAA"
 SS = 8   # supersampling for the masks
@@ -151,6 +157,35 @@ def arrow(up):
     return img
 
 
+def seat_rects(players, s):
+    """Each seat's part of the screen, as (x0, y0, x1, y1) in a square of side s,
+    in seat order: as MainView lays out the table."""
+    h = s / 2
+    if players == 2:
+        return [(0, 0, h, s), (h, 0, s, s)]
+    if players == 3:
+        return [(0, 0, h, h), (h, 0, s, h), (0, h, s, s)]
+    return [(0, 0, h, h), (h, 0, s, h), (h, h, s, s), (0, h, h, s)]
+
+
+def seat_map(players, seat):
+    """A small round map of the table with one seat lit, to tell players apart
+    when two share a colour."""
+    S = SEAT * SS
+    gap = SS * 1.5
+    rects = seat_rects(players, S)
+    img = Image.new("RGBA", (SEAT, SEAT), (0, 0, 0, 0))
+    for i, (x0, y0, x1, y1) in enumerate(rects):
+        def draw(d, s, r=(x0, y0, x1, y1)):
+            d.ellipse([0, 0, S - 1, S - 1], fill=255)
+            # cut the gaps between seats
+            m = Image.new("L", (S, S), 0)
+            ImageDraw.Draw(m).rectangle([r[0] + gap / 2, r[1] + gap / 2, r[2] - gap / 2, r[3] - gap / 2], fill=255)
+            d.bitmap((0, 0), Image.eval(m, lambda v: 255 - v), fill=0)
+        img.paste(SEAT_ON if i == seat else SEAT_OFF, (0, 0), hard_mask(draw, SEAT))
+    return img
+
+
 def icon(size):
     """The store icon: the five pips round a ring, on black."""
     img = Image.new("RGBA", (size, size), (0, 0, 0, 255))
@@ -207,6 +242,10 @@ def main():
     for name, pal in MANA:
         pip(name, pal).save(os.path.join(IMAGES, f"Pip_{name}_{PIP}x{PIP}.png"))
         pip(name, pal, PIP_LARGE).save(os.path.join(IMAGES, f"PipLarge_{name}_{PIP_LARGE}x{PIP_LARGE}.png"))
+        pip(name, pal, PIP_SMALL).save(os.path.join(IMAGES, f"PipSmall_{name}_{PIP_SMALL}x{PIP_SMALL}.png"))
+    for players in (2, 3, 4):
+        for seat in range(players):
+            seat_map(players, seat).save(os.path.join(IMAGES, f"Seats{players}_{seat}_{SEAT}x{SEAT}.png"))
     arrow(True).save(os.path.join(IMAGES, f"ArrowUp_{ARROW[0]}x{ARROW[1]}.png"))
     arrow(False).save(os.path.join(IMAGES, f"ArrowDown_{ARROW[0]}x{ARROW[1]}.png"))
     icon(60).save(os.path.join(RESOURCES, "icon_60x60.png"))

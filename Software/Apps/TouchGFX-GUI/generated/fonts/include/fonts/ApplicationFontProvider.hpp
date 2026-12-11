@@ -14,20 +14,22 @@ class FlashDataReader;
 struct Typography
 {
     static const touchgfx::FontId LIFE_64 = 0;
-    static const touchgfx::FontId DELTA_22 = 1;
-    static const touchgfx::FontId LOG_15 = 2;
-    static const touchgfx::FontId MENU_20 = 3;
-    static const touchgfx::FontId SMALL_13 = 4;
+    static const touchgfx::FontId LIFE_40 = 1;
+    static const touchgfx::FontId DELTA_22 = 2;
+    static const touchgfx::FontId LOG_15 = 3;
+    static const touchgfx::FontId MENU_20 = 4;
+    static const touchgfx::FontId SMALL_13 = 5;
 };
 
 struct TypographyFontIndex
 {
     static const touchgfx::FontId LIFE_64 = 0;  // Poppins_SemiBold_64_2bpp
-    static const touchgfx::FontId DELTA_22 = 1; // Poppins_SemiBold_22_2bpp
-    static const touchgfx::FontId LOG_15 = 2;   // Poppins_Medium_15_2bpp
-    static const touchgfx::FontId MENU_20 = 3;  // Poppins_SemiBold_20_2bpp
-    static const touchgfx::FontId SMALL_13 = 4; // Poppins_Medium_13_2bpp
-    static const uint16_t NUMBER_OF_FONTS = 5;
+    static const touchgfx::FontId LIFE_40 = 1;  // Poppins_SemiBold_40_2bpp
+    static const touchgfx::FontId DELTA_22 = 2; // Poppins_SemiBold_22_2bpp
+    static const touchgfx::FontId LOG_15 = 3;   // Poppins_Medium_15_2bpp
+    static const touchgfx::FontId MENU_20 = 4;  // Poppins_SemiBold_20_2bpp
+    static const touchgfx::FontId SMALL_13 = 5; // Poppins_Medium_13_2bpp
+    static const uint16_t NUMBER_OF_FONTS = 6;
 };
 
 class ApplicationFontProvider : public touchgfx::FontProvider

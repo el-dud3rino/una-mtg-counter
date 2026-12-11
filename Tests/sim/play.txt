@@ -23,11 +23,14 @@
 +500    screenshot 07-menu
 +0      click L2
 +200    click L2
-+200    click R1
 +200    click L2
 +200    click R1
++300    click L2
 +200    click R1
 +300    screenshot 08-menu-colours
-+0      click R2
++0      press L1
++30     press R2
++150    release L1
++0      release R2
 +500    screenshot 09-new-colours
 +0      exit

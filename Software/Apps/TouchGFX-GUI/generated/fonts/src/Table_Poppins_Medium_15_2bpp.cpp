@@ -17,7 +17,8 @@ KEEP extern const touchgfx::GlyphNode glyphs_Poppins_Medium_15_2bpp[] FONT_TABLE
     {   184, 0x0037,   8,  12,  12,   1,  10,   0,   0, 0x00 }, // seven
     {   208, 0x0038,   8,  12,  12,   1,  10,   0,   0, 0x00 }, // eight
     {   232, 0x0039,   8,  12,  12,   1,  10,   0,   0, 0x00 }, // nine
-    {   256, 0x003F,   8,  11,  11,   0,   8,   0,   0, 0x00 }  // question
+    {   256, 0x003F,   8,  11,  11,   0,   8,   0,   0, 0x00 }, // question
+    {   278, 0x0043,  11,  11,  11,   0,  12,   0,   0, 0x00 }  // C
 };
 
 // GSUB tables:
@@ -37,6 +38,6 @@ touchgfx::GeneratedFont& getFont_Poppins_Medium_15_2bpp();
 
 touchgfx::GeneratedFont& getFont_Poppins_Medium_15_2bpp()
 {
-    static touchgfx::GeneratedFont Poppins_Medium_15_2bpp(glyphs_Poppins_Medium_15_2bpp, 14, 15, 15, 0, 0, 2, 0, 0, 0, unicodes_Poppins_Medium_15_2bpp, kerning_Poppins_Medium_15_2bpp, 63, 0, 0, 0);
+    static touchgfx::GeneratedFont Poppins_Medium_15_2bpp(glyphs_Poppins_Medium_15_2bpp, 15, 15, 15, 0, 0, 2, 0, 0, 0, unicodes_Poppins_Medium_15_2bpp, kerning_Poppins_Medium_15_2bpp, 63, 0, 0, 0);
     return Poppins_Medium_15_2bpp;
 }

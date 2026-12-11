@@ -223,53 +223,57 @@ MainViewBase::MainViewBase()
     menuBg.setColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
     menu.add(menuBg);
 
-    menuTitle.setPosition(40, 22, 160, 22);
+    menuTitle.setPosition(40, 16, 160, 22);
     menuTitle.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
     menuTitle.setLinespacing(0);
     menuTitle.setTypedText(touchgfx::TypedText(T_TEXT_MENU_TITLE));
     menu.add(menuTitle);
 
-    menuCursor.setPosition(30, 52, 180, 30);
+    menuCursor.setPosition(30, 40, 180, 28);
     menuCursor.setColor(touchgfx::Color::getColorFromRGB(85, 85, 85));
     menu.add(menuCursor);
 
-    menuRow0.setPosition(30, 54, 180, 28);
+    menuRow0.setPosition(30, 42, 180, 28);
     menuRow0.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
     menuRow0.setLinespacing(0);
     menuRow0.setTypedText(touchgfx::TypedText(T_TEXT_NEW_GAME));
     menu.add(menuRow0);
 
-    menuRow1.setPosition(30, 84, 180, 28);
+    menuRow1.setPosition(30, 69, 180, 28);
     menuRow1.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
     menuRow1.setLinespacing(0);
     menuRow1Buffer[0] = 0;
     menuRow1.setWildcard(menuRow1Buffer);
-    menuRow1.setTypedText(touchgfx::TypedText(T_TMP_START));
+    menuRow1.setTypedText(touchgfx::TypedText(T_TMP_PLAYERS));
     menu.add(menuRow1);
 
-    menuRow2.setPosition(30, 114, 180, 28);
+    menuRow2.setPosition(30, 96, 180, 28);
     menuRow2.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
     menuRow2.setLinespacing(0);
     menuRow2Buffer[0] = 0;
     menuRow2.setWildcard(menuRow2Buffer);
-    menuRow2.setTypedText(touchgfx::TypedText(T_TMP_PLAYER1));
+    menuRow2.setTypedText(touchgfx::TypedText(T_TMP_START));
     menu.add(menuRow2);
 
-    menuRow3.setPosition(30, 144, 180, 28);
+    menuRow3.setPosition(30, 123, 180, 28);
     menuRow3.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
     menuRow3.setLinespacing(0);
-    menuRow3Buffer[0] = 0;
-    menuRow3.setWildcard(menuRow3Buffer);
-    menuRow3.setTypedText(touchgfx::TypedText(T_TMP_PLAYER2));
+    menuRow3.setTypedText(touchgfx::TypedText(T_TEXT_COLOURS));
     menu.add(menuRow3);
 
-    menuRow4.setPosition(30, 174, 180, 28);
+    menuRow4.setPosition(30, 150, 180, 28);
     menuRow4.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
     menuRow4.setLinespacing(0);
-    menuRow4.setTypedText(touchgfx::TypedText(T_TEXT_EXIT));
+    menuRow4.setTypedText(touchgfx::TypedText(T_TEXT_COMMANDER));
     menu.add(menuRow4);
 
-    menuHint.setPosition(40, 206, 160, 18);
+    menuRow5.setPosition(30, 177, 180, 28);
+    menuRow5.setColor(touchgfx::Color::getColorFromRGB(255, 255, 255));
+    menuRow5.setLinespacing(0);
+    menuRow5.setTypedText(touchgfx::TypedText(T_TEXT_EXIT));
+    menu.add(menuRow5);
+
+    menuHint.setPosition(40, 208, 160, 18);
     menuHint.setColor(touchgfx::Color::getColorFromRGB(170, 170, 170));
     menuHint.setLinespacing(0);
     menuHint.setTypedText(touchgfx::TypedText(T_TEXT_MENU_HINT));

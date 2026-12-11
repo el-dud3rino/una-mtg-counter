@@ -550,7 +550,7 @@
                 "Type": "TextArea",
                 "Name": "menuTitle",
                 "X": 40,
-                "Y": 22,
+                "Y": 16,
                 "Width": 160,
                 "Height": 22,
                 "LockPosition": true,
@@ -566,9 +566,9 @@
                 "Type": "Box",
                 "Name": "menuCursor",
                 "X": 30,
-                "Y": 52,
+                "Y": 40,
                 "Width": 180,
-                "Height": 30,
+                "Height": 28,
                 "LockPosition": true,
                 "Color": {
                   "Red": 85,
@@ -580,7 +580,7 @@
                 "Type": "TextArea",
                 "Name": "menuRow0",
                 "X": 30,
-                "Y": 54,
+                "Y": 42,
                 "Width": 180,
                 "Height": 28,
                 "LockPosition": true,
@@ -596,7 +596,27 @@
                 "Type": "TextArea",
                 "Name": "menuRow1",
                 "X": 30,
-                "Y": 84,
+                "Y": 69,
+                "Width": 180,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TMP_PLAYERS",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "Wildcard1": {
+                  "UseBuffer": true,
+                  "BufferSize": 3
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuRow2",
+                "X": 30,
+                "Y": 96,
                 "Width": 180,
                 "Height": 28,
                 "LockPosition": true,
@@ -614,49 +634,41 @@
               },
               {
                 "Type": "TextArea",
-                "Name": "menuRow2",
-                "X": 30,
-                "Y": 114,
-                "Width": 180,
-                "Height": 28,
-                "LockPosition": true,
-                "TextId": "TMP_PLAYER1",
-                "TextRotation": "0",
-                "Color": {
-                  "Red": 255,
-                  "Green": 255,
-                  "Blue": 255
-                },
-                "Wildcard1": {
-                  "UseBuffer": true,
-                  "BufferSize": 8
-                }
-              },
-              {
-                "Type": "TextArea",
                 "Name": "menuRow3",
                 "X": 30,
-                "Y": 144,
+                "Y": 123,
                 "Width": 180,
                 "Height": 28,
                 "LockPosition": true,
-                "TextId": "TMP_PLAYER2",
+                "TextId": "TEXT_COLOURS",
                 "TextRotation": "0",
                 "Color": {
                   "Red": 255,
                   "Green": 255,
                   "Blue": 255
-                },
-                "Wildcard1": {
-                  "UseBuffer": true,
-                  "BufferSize": 8
                 }
               },
               {
                 "Type": "TextArea",
                 "Name": "menuRow4",
                 "X": 30,
-                "Y": 174,
+                "Y": 150,
+                "Width": 180,
+                "Height": 28,
+                "LockPosition": true,
+                "TextId": "TEXT_COMMANDER",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "menuRow5",
+                "X": 30,
+                "Y": 177,
                 "Width": 180,
                 "Height": 28,
                 "LockPosition": true,
@@ -672,7 +684,7 @@
                 "Type": "TextArea",
                 "Name": "menuHint",
                 "X": 40,
-                "Y": 206,
+                "Y": 208,
                 "Width": 160,
                 "Height": 18,
                 "LockPosition": true,

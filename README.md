@@ -1,8 +1,13 @@
 # Mana Life
 
-A two-player life counter for the [UNA Watch](https://unawatch.com), for card games played with
-five colours of mana. Each player gets one half of the screen, in their colour, and works it with
-the two buttons on their side of the watch.
+A life counter for two, three or four players for the [UNA Watch](https://unawatch.com), for card
+games played with five colours of mana. Each player gets a part of the screen, in their colour.
+Games that start at 40 also count commander damage.
+
+## Two players
+
+Each player gets one half of the screen and works it with the two buttons on their side of the
+watch.
 
 | Button | Does |
 |---|---|
@@ -10,15 +15,6 @@ the two buttons on their side of the watch.
 | Top right / bottom right | Right player +1 / −1 |
 | Held | Keeps going in fives: 5, 10, 15… |
 | Top left and bottom right together | Opens the menu (and closes it) |
-
-## Choosing colours
-
-The app opens on the colour picker, and so does a new game. Each player steps through white,
-blue, black, red and green with their own two buttons (top goes back, bottom goes on), both at
-once. Top left and bottom right together start the game. A game left unfinished comes back on
-its own colours, and starting it carries on where it was.
-
-## The screen
 
 - **Totals:** large, in the player's colour, under the player's pip: a sun (white), a drop
   (blue), a skull (black), a flame (red) or a tree (green).
@@ -28,15 +24,53 @@ its own colours, and starting it carries on where it was.
   newest changes, each with the total it left, the newest brightest.
 - Both players can press at the same time; every press counts.
 
+## Three or four players
+
+The screen becomes a table: one corner per seat, round clockwise from the top left. With three,
+the third seat has the bottom half. One seat is chosen at a time, marked by a bar under its total.
+
+| Button | Does |
+|---|---|
+| Top left / bottom left | Chosen seat +1 / −1 (held: in fives) |
+| Top right / bottom right | Choose the next seat round the table / the one before |
+| Bottom right held | Commander damage for the chosen seat (games at 40) |
+| Top left and bottom right together | Opens the menu (and closes it) |
+
+While a change is being keyed in, its sum shows in place of the seat's pip. Under the total is
+the seat's last three changes, newest first.
+
+## Commander damage
+
+In games that start at 40, each player's damage from each other player's commander is counted on
+its own screen: from the menu (**Commander**), or at a table by holding bottom right.
+
+- The top shows whose damage it is: their seat on a small map of the table, their pip, and their
+  total.
+- Below, one row per other player: their seat, their pip and the damage their commander has dealt.
+- Top left / bottom left: +1 / −1 on the chosen row. Damage is life lost too, so the total moves
+  with it and the change goes into the log as usual.
+- Top right: the next row; after the last, on to the next player's damage. Bottom right: done.
+- 21 from one commander turns red. Back on the game screen, `C14` by a player's pip is the most
+  they have taken from one commander.
+
+## Choosing colours
+
+The app opens on the colour picker, and so does a new game. With two players, each steps through
+white, blue, black, red and green with their own two buttons (top goes back, bottom goes on), both
+at once. At a table, the left buttons step the chosen seat's colour and the right ones choose the
+seat. Top left and bottom right together start the game. A game left unfinished comes back on its
+own colours, and starting it carries on where it was.
+
 ## The menu
 
 Top left and bottom right together. Top left and bottom left move, top right chooses, bottom right
 goes back.
 
-- **New game:** both players back to the starting total, the logs cleared, and on to the
-  colour picker.
-- **Start at 20 / 30 / 40:** the starting total for the next new game.
-- **Left / Right:** the player's colour: white, blue, black, red or green.
+- **New game:** everyone back to the starting total, logs and commander damage cleared, and on to
+  the colour picker.
+- **Players: 2 / 3 / 4** and **Start at 20 / 30 / 40:** for the next new game.
+- **Colours:** the colour picker, keeping the game.
+- **Commander:** the commander damage screen (games that started at 40; greyed out otherwise).
 - **Exit:** leave the app.
 
 The game is saved as it goes. Leaving the app, or the watch suspending it, loses nothing: it
@@ -48,7 +82,7 @@ comes back as it was.
 una-mtg-counter/
 ├── Software/
 │   ├── Libs/                   the service, and the game logic the GUI and tests share
-│   │   ├── Header/Game.hpp     totals, the change being keyed in, the log (header-only)
+│   │   ├── Header/Game.hpp     totals, the change being keyed in, logs, commander damage (header-only)
 │   │   ├── GameStore.*         saves the game to game.bin
 │   │   └── Service.*           hands the GUI the saved game; writes each new state
 │   └── Apps/

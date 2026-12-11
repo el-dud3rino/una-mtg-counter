@@ -1,10 +1,11 @@
-# Each colour on the left, against blue: a look at all five.
-# Start the game from the colour picker, keeping its colours.
+# Each colour on the left, against blue: a look at all five. Each step opens
+# the menu, takes Colours to the picker, moves the left player on one colour,
+# and starts again.
 400     press L1
 +30     press R2
 +100    release L1
 +0      release R2
-1000    click L2
++1000   click L2
 +150    click L2
 +150    click R1
 +3000   screenshot 0-red
@@ -14,8 +15,13 @@
 +0      release R2
 +300    click L2
 +150    click L2
++150    click L2
 +150    click R1
-+150    click R2
++300    click L2
++300    press L1
++30     press R2
++150    release L1
++0      release R2
 +400    screenshot 1-green
 +0      press L1
 +30     press R2
@@ -23,8 +29,13 @@
 +0      release R2
 +300    click L2
 +150    click L2
++150    click L2
 +150    click R1
-+150    click R2
++300    click L2
++300    press L1
++30     press R2
++150    release L1
++0      release R2
 +400    screenshot 2-white
 +0      press L1
 +30     press R2
@@ -32,12 +43,13 @@
 +0      release R2
 +300    click L2
 +150    click L2
-+150    click R1
 +150    click L2
 +150    click R1
-+150    click R1
-+150    click R1
-+150    click R2
++300    click L2
++300    press L1
++30     press R2
++150    release L1
++0      release R2
 +400    screenshot 3-blue
 +0      press L1
 +30     press R2
@@ -45,7 +57,12 @@
 +0      release R2
 +300    click L2
 +150    click L2
++150    click L2
 +150    click R1
-+150    click R2
++300    click L2
++300    press L1
++30     press R2
++150    release L1
++0      release R2
 +400    screenshot 4-black
 +0      exit

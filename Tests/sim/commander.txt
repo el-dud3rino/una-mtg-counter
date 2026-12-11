@@ -1,0 +1,37 @@
+# Commander damage at a table of three, starting at 40: bottom right held opens
+# it for the chosen seat; left buttons add to the chosen commander's damage,
+# top right moves on. 21 from one commander shows as lethal.
+1000    press L1
++30     press R2
++100    release L1
++0      release R2
++300    press L1
++30     press R2
++100    release L1
++0      release R2
++300    click L2
++100    click R1
++100    click L2
++100    click R1
++100    click R1
++100    click L1
++100    click L1
++100    click R1
++300    press L1
++30     press R2
++100    release L1
++0      release R2
++400    screenshot 01-game3
++0      click R1
++200    press R2
++1000   release R2
++400    screenshot 02-cmdr
++0      click L1
++100    click L1
++100    click L1
++100    click R1
++100    click L1
++300    screenshot 03-damage
++0      click R2
++3000   screenshot 04-table
++0      exit

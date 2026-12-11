@@ -149,6 +149,84 @@ TEST(Game, NewGameUsesTheChosenStartingLife)
     EXPECT_EQ(g.startLife(), 20);
 }
 
+TEST(Game, PlayersTakeEffectAtANewGame)
+{
+    Game g;
+    EXPECT_EQ(g.players(), 2);
+    g.cyclePlayers();
+    EXPECT_EQ(g.nextPlayers(), 3);
+    EXPECT_EQ(g.players(), 2);
+    g.adjust(2, -1);                    // not in this game
+    EXPECT_EQ(g.life(2), 20);
+    EXPECT_FALSE(g.isActive(2));
+    g.cyclePlayers();
+    g.newGame();
+    EXPECT_EQ(g.players(), 4);
+    g.adjust(3, -2);
+    g.commitAll();
+    ASSERT_EQ(g.logCount(3), 1);
+    EXPECT_EQ(g.life(3), 18);
+    EXPECT_FALSE(g.logsEmpty());
+    g.cyclePlayers();
+    EXPECT_EQ(g.nextPlayers(), 2);
+}
+
+TEST(Game, CommanderOnlyInGamesStartingAtForty)
+{
+    Game g;
+    EXPECT_FALSE(g.hasCommander());
+    g.cycleStartLife();
+    g.cycleStartLife();
+    EXPECT_FALSE(g.hasCommander());     // not until the new game
+    g.newGame();
+    EXPECT_TRUE(g.hasCommander());
+    EXPECT_EQ(g.gameLife(), 40);
+}
+
+TEST(Game, CommanderDamageIsLifeLostToo)
+{
+    Game g;
+    g.cyclePlayers();
+    g.cyclePlayers();
+    g.cycleStartLife();
+    g.cycleStartLife();
+    g.newGame();
+
+    EXPECT_EQ(g.adjustCommander(1, 3, 5), 5);
+    EXPECT_EQ(g.adjustCommander(1, 3, 2), 2);
+    EXPECT_EQ(g.adjustCommander(1, 0, 4), 4);
+    EXPECT_EQ(g.commander(1, 3), 7);
+    EXPECT_EQ(g.commander(1, 0), 4);
+    EXPECT_EQ(g.commander(3, 1), 0);
+    EXPECT_EQ(g.mostCommander(1), 7);
+    EXPECT_EQ(g.life(1), 29);
+    EXPECT_EQ(g.pending(1), -11);       // one run, as with the buttons
+    g.commitAll();
+    ASSERT_EQ(g.logCount(1), 1);
+    EXPECT_EQ(g.logEntry(1, 0).delta, -11);
+
+    // Taking it back gives the life back; never below nothing.
+    EXPECT_EQ(g.adjustCommander(1, 0, -9), -4);
+    EXPECT_EQ(g.commander(1, 0), 0);
+    EXPECT_EQ(g.life(1), 33);
+
+    // Not from yourself, nor from a seat not in the game.
+    EXPECT_EQ(g.adjustCommander(2, 2, 3), 0);
+
+    g.newGame();
+    EXPECT_EQ(g.commander(1, 3), 0);
+    EXPECT_EQ(g.mostCommander(1), 0);
+}
+
+TEST(Game, CommanderDamageStopsAtItsLimit)
+{
+    Game g;
+    g.adjustCommander(0, 1, 120);
+    EXPECT_EQ(g.commander(0, 1), kMaxCommander);
+    EXPECT_EQ(g.life(0), 20 - kMaxCommander);
+    EXPECT_TRUE(Game::isValid(g.state()));
+}
+
 TEST(Game, ManaCyclesRoundTheFive)
 {
     Game g;
@@ -173,6 +251,14 @@ TEST(Game, RestoreRefusesABadState)
 
     s           = g.state();
     s.startLife = 25;
+    EXPECT_FALSE(g.restore(s));
+
+    s          = g.state();
+    s.players  = 5;
+    EXPECT_FALSE(g.restore(s));
+
+    s          = g.state();
+    s.commander[0][1] = kMaxCommander + 1;
     EXPECT_FALSE(g.restore(s));
 
     s          = g.state();
