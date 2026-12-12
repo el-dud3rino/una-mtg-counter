@@ -1,0 +1,23 @@
+{
+  "manifest_version": 1,
+  "type": [
+    "utility"
+  ],
+  "name": "Mana Life",
+  "icon": "icon.png",
+  "binary": "Mana_Life_1.0.2.uapp",
+  "appVersion": "1.0.2",
+  "minKernelVersion": "1.4.0",
+  "requiredHardware": [],
+  "description": "A life counter for two, three or four players in card games played with five colours of mana. Each player gets their own part of the screen in their colour, with a short log of recent changes. Games that start at 40 also track commander damage.",
+  "id": "8EFA697A0118E543",
+  "supportsLaps": false,
+  "supportsDistance": false,
+  "supportsTrack": false,
+  "supportsHeartbeat": false,
+  "supportsElevation": false,
+  "supportsStep": false,
+  "supportsSpeed": "none",
+  "customMeasures": [],
+  "stravaExport": false
+}
