@@ -37,3 +37,13 @@ first video against the sim frames, and `timeline.py` cleaned that up:
 
 Re-running the sim scripts gives the same frames, so `screens.txt` stays valid.
 If you change a script, re-cut the timeline by hand or re-run the match.
+
+## Store screenshots
+
+`Resources/screenshots/*.png` are the 4x screens (960x960); `framed/` has them in
+the watch render (1200x1200). Both stay under the store's 1 MB limit.
+
+    for s in picker play four commander; do Tools/run-sim.sh Tests/sim/$s.txt sim-out/store/$s; done
+    # copy the chosen shots to sim-out/store/raw, then upscale as in step 2 (-o /i/4x), and:
+    docker run --rm -v "C:/Users/<you>/Github:/g" una-video python \
+        /g/una-mtg-counter/Tools/video/store_shots.py /g/una-mtg-counter/sim-out/store/4x /g/una-mtg-counter/sim-out/store/framed
