@@ -1,0 +1,5 @@
+# Build Dockerfile first: docker build -t una-video Tools/video
+FROM una-video
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir spandrel
+ADD https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth /models/anime6b.pth
+ADD https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth /models/x4plus.pth
